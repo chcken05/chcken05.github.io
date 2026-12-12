@@ -4,12 +4,10 @@ const { isAuth } = require('./authMiddleware');
 
 const clubRouter = Router();
 
-// Every route here needs a logged-in user
-clubRouter.use(isAuth);
-
-clubRouter.get('/join', clubController.joinGet);
-clubRouter.post('/join', clubController.joinPost);
-clubRouter.get('/admin', clubController.adminGet);
-clubRouter.post('/admin', clubController.adminPost);
+// isAuth goes on each route (not clubRouter.use), so it only runs for these paths
+clubRouter.get('/join', isAuth, clubController.joinGet);
+clubRouter.post('/join', isAuth, clubController.joinPost);
+clubRouter.get('/admin', isAuth, clubController.adminGet);
+clubRouter.post('/admin', isAuth, clubController.adminPost);
 
 module.exports = clubRouter;
