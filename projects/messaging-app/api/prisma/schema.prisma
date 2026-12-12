@@ -1,0 +1,38 @@
+// The database tables for the messaging app. After changing this file, run:
+//   npx prisma migrate dev --name what-you-changed && npx prisma generate
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  username     String    @unique // used to log in and in profile links; can't be changed
+  displayName  String // the name other people see; can be changed
+  bio          String    @default("")
+  avatarColor  String    @default("#4f46e5") // background of the initials circle
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  sent         Message[] @relation("sent")
+  received     Message[] @relation("received")
+}
+
+// A private message from one user to another.
+// A "conversation" is every message between the same two people.
+model Message {
+  id          Int      @id @default(autoincrement())
+  body        String
+  createdAt   DateTime @default(now())
+  senderId    Int
+  sender      User     @relation("sent", fields: [senderId], references: [id], onDelete: Cascade)
+  recipientId Int
+  recipient   User     @relation("received", fields: [recipientId], references: [id], onDelete: Cascade)
+
+  // Makes loading a conversation fast
+  @@index([senderId, recipientId])
+}

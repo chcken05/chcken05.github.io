@@ -1,0 +1,28 @@
+{
+  "name": "messaging-api",
+  "version": "1.0.0",
+  "description": "The JSON API behind the Messaging App. Built for The Odin Project.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "postinstall": "prisma generate",
+    "migrate": "prisma migrate dev && prisma generate",
+    "seed": "prisma db seed"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-validator": "^7.3.2",
+    "jsonwebtoken": "^9.0.3"
+  },
+  "devDependencies": {
+    "prisma": "^7.10.1"
+  },
+  "private": true
+}
