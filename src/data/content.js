@@ -158,11 +158,6 @@ export const skills = {
       items: ['Node.js', 'Express', 'PostgreSQL', 'SQL', 'Firebase'],
     },
     {
-      title: 'Mobile',
-      explain: 'Apps for phones.',
-      items: ['Flutter', 'Dart', 'Mapbox'],
-    },
-    {
       title: 'Tools',
       explain: 'How I build, save and ship code.',
       items: ['Git', 'GitHub', 'VS Code', 'Claude Code'],

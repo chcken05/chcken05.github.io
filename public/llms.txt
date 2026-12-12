@@ -11,7 +11,6 @@
 
 - Front-end: React, JavaScript, HTML, CSS
 - Back-end and databases: Node.js, Express, PostgreSQL, SQL, Firebase
-- Mobile: Flutter, Dart, Mapbox
 - Tools: Git, GitHub, VS Code, Claude Code
 
 ## Links
