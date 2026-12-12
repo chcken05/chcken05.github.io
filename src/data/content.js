@@ -36,7 +36,7 @@ export const hero = {
 }
 
 export const work = {
-  label: '01 / Work',
+  label: 'Work',
   heading: 'Selected work',
   allCode: { label: 'All code on GitHub ↗', href: 'https://github.com/chcken05' },
   featured: {
@@ -114,7 +114,7 @@ export const work = {
 }
 
 export const how = {
-  label: '02 / How I build',
+  label: 'How I build',
   heading: 'I build fast with AI, and I stay in charge.',
   intro:
     'AI writes a lot of my code. My job is knowing what to build, checking the work and making sure it holds up in the real world.',
@@ -144,7 +144,7 @@ export const how = {
 }
 
 export const skills = {
-  label: '03 / Skills',
+  label: 'Skills',
   heading: 'What I work with',
   groups: [
     {
@@ -166,7 +166,7 @@ export const skills = {
 }
 
 export const contact = {
-  label: '04 / Contact',
+  label: 'Contact',
   heading: "Let's work together.",
   text: "I'm available now for an OJT or internship as a full-stack developer. Send me a message and I'll reply within a day.",
   success: "Thanks! I'll get back to you within a day.",

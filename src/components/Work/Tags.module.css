@@ -7,8 +7,8 @@
 .tag {
   padding: 3px 10px;
   border-radius: var(--radius-pill);
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--surface-muted);
+  color: var(--text);
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.6;

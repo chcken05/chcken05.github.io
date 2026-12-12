@@ -50,7 +50,7 @@
   left: 2px;
   width: 8px;
   height: 1.5px;
-  background: var(--accent);
+  background: var(--muted);
 }
 
 .links {
