@@ -1,0 +1,13 @@
+<%- include('partials/head') %>
+<main class="container narrow">
+  <h1><%= title %></h1>
+  <p><%= intro %></p>
+  <%- include('partials/errors') %>
+
+  <form action="<%= action %>" method="POST" class="form">
+    <label for="passcode">Passcode</label>
+    <input id="passcode" name="passcode" type="password" autocomplete="off" required>
+    <button type="submit">Submit</button>
+  </form>
+</main>
+<%- include('partials/foot') %>

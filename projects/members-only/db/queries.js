@@ -19,8 +19,19 @@ async function createUser(firstName, lastName, username, passwordHash) {
   );
 }
 
+async function makeMember(userId) {
+  await pool.query('UPDATE users SET is_member = true WHERE id = $1', [userId]);
+}
+
+// Admins are also members, so they can see authors too
+async function makeAdmin(userId) {
+  await pool.query('UPDATE users SET is_admin = true, is_member = true WHERE id = $1', [userId]);
+}
+
 module.exports = {
   getUserByUsername,
   getUserById,
   createUser,
+  makeMember,
+  makeAdmin,
 };

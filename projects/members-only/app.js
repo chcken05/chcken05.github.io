@@ -6,6 +6,7 @@ const PgSession = require('connect-pg-simple')(session);
 const pool = require('./db/pool');
 const passport = require('./config/passport');
 const authRouter = require('./routes/authRouter');
+const clubRouter = require('./routes/clubRouter');
 
 const app = express();
 
@@ -35,6 +36,7 @@ app.use((req, res, next) => {
 
 app.get('/', (req, res) => res.render('index', { title: 'Members Only' }));
 app.use('/', authRouter);
+app.use('/', clubRouter);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Members Only running at http://localhost:${PORT}`));

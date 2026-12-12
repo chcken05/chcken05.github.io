@@ -4,6 +4,11 @@
     <nav>
       <% if (currentUser) { %>
         <span class="hello">Hi, <%= currentUser.first_name %></span>
+        <% if (!currentUser.is_member) { %>
+          <a href="/join">Join the club</a>
+        <% } else if (!currentUser.is_admin) { %>
+          <a href="/admin">Become an admin</a>
+        <% } %>
         <a href="/log-out">Log out</a>
       <% } else { %>
         <a href="/log-in">Log in</a>
