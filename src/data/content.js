@@ -1,0 +1,180 @@
+// All site text and links live here. Edit this file to change the content.
+// A link whose URL is empty ('') or still a [PLACEHOLDER] is hidden automatically.
+
+export const isLive = (url) =>
+  typeof url === 'string' && url.trim() !== '' && !/^\[.*\]$/.test(url.trim())
+
+export const person = {
+  name: 'Michael Adrian Severino',
+  shortName: 'Michael Severino',
+  monogram: 'MS',
+  email: 'michaeladrian.severino@gmail.com',
+  github: 'https://github.com/chcken05',
+  linkedin: '[LINKEDIN URL]',
+  cv: '/cv.pdf',
+  location: 'Angeles City, Pampanga · Open to on-site, hybrid or remote',
+}
+
+export const nav = {
+  links: [
+    { label: 'Work', href: '#work' },
+    { label: 'How I build', href: '#how' },
+    { label: 'Skills', href: '#skills' },
+    { label: 'Contact', href: '#contact' },
+  ],
+  cta: { label: 'Get in touch', href: '#contact' },
+}
+
+export const hero = {
+  status: 'Available now for OJT / internship',
+  headline: 'I build full-stack apps people actually use.',
+  subtext:
+    "Computer Science student at City College of Angeles. My team's thesis app, KOMYUT, helps students share rides to campus, and I build web apps from the screen people see to the database behind it.",
+  primary: { label: 'See my work', href: '#work' },
+  secondary: { label: 'Download CV', href: '/cv.pdf' },
+  stack: ['Full-stack', 'React', 'Node.js', 'Flutter', 'Firebase', 'PostgreSQL'],
+}
+
+export const work = {
+  label: '01 / Work',
+  heading: 'Selected work',
+  allCode: { label: 'All code on GitHub ↗', href: 'https://github.com/chcken05' },
+  featured: {
+    label: 'Thesis project · City College of Angeles',
+    title: 'KOMYUT',
+    summary: 'A carpooling app that helps CCA students share rides to campus.',
+    points: [
+      'Pairs up students heading the same way and finds the fastest pickup route',
+      'Lets students book jeepney seats and pay with GCash',
+      'Shows the driver live on the map, with notifications and in-app chat',
+    ],
+    tags: ['Flutter', 'Firebase', 'Mapbox', 'GCash', 'Live GPS'],
+    codeUrl: 'https://github.com/chcken05',
+    demoUrl: '',
+    images: [
+      { src: '/images/komyut-1.png', alt: 'KOMYUT app screen 1' },
+      { src: '/images/komyut-2.png', alt: 'KOMYUT app screen 2' },
+      { src: '/images/komyut-3.png', alt: 'KOMYUT app screen 3' },
+    ],
+  },
+  subheading: 'Full-stack web apps',
+  caption: 'Built through The Odin Project, a free, self-paced web development course',
+  filters: ['All', 'React', 'Node.js', 'PostgreSQL'],
+  projects: [
+    {
+      title: 'Odin-Book',
+      description: 'A Facebook-style social network: post, like, comment and follow.',
+      tags: ['React', 'Node.js', 'PostgreSQL'],
+      image: '/images/odin-book.png',
+      codeUrl: '',
+      liveUrl: '',
+    },
+    {
+      title: 'Blog Platform',
+      description:
+        'A public blog for readers plus a private dashboard where authors write and publish.',
+      tags: ['React', 'Node.js', 'PostgreSQL'],
+      image: '/images/blog-platform.png',
+      codeUrl: '',
+      liveUrl: '',
+    },
+    {
+      title: 'Messaging App',
+      description: 'Sign up, set up a profile and send private messages in real time.',
+      tags: ['React', 'Node.js', 'PostgreSQL'],
+      image: '/images/messaging-app.png',
+      codeUrl: '',
+      liveUrl: '',
+    },
+    {
+      title: 'File Uploader',
+      description: 'Google Drive-style storage: upload files, organize folders, share with a link.',
+      tags: ['Node.js', 'PostgreSQL'],
+      image: '/images/file-uploader.png',
+      codeUrl: '',
+      liveUrl: '',
+    },
+    {
+      title: 'Members Only',
+      description: 'A private message board with secure sign-up and login.',
+      tags: ['Node.js', 'PostgreSQL'],
+      image: '/images/members-only.png',
+      codeUrl: '',
+      liveUrl: '',
+    },
+    {
+      title: "Where's Waldo",
+      description: 'A "find the character" game with a timer and a leaderboard.',
+      tags: ['React', 'Node.js', 'PostgreSQL'],
+      image: '/images/wheres-waldo.png',
+      codeUrl: '',
+      liveUrl: '',
+    },
+  ],
+}
+
+export const how = {
+  label: '02 / How I build',
+  heading: 'I build fast with AI, and I stay in charge.',
+  intro:
+    'AI writes a lot of my code. My job is knowing what to build, checking the work and making sure it holds up in the real world.',
+  principles: [
+    {
+      title: 'Plan before code',
+      text: 'I explain what a feature should do and approve the plan before any work starts.',
+    },
+    {
+      title: 'Test in real life',
+      text: 'KOMYUT was tested on real phones during real rides, not just on a laptop.',
+    },
+    {
+      title: 'Fix the cause, not the symptom',
+      text: 'When something breaks, I find out why before changing anything.',
+    },
+    {
+      title: 'Ship in small steps',
+      text: 'I release updates bit by bit, check each one and keep a backup ready.',
+    },
+  ],
+  example: {
+    label: 'Real example',
+    text: "During KOMYUT's ride tests, maps sometimes stopped loading. I had the AI trace the cause first, then approved a fix that keeps routes working even when the online map service is slow.",
+  },
+  tools: 'AI tools I use: Claude · Claude Code',
+}
+
+export const skills = {
+  label: '03 / Skills',
+  heading: 'What I work with',
+  groups: [
+    {
+      title: 'Front-end',
+      explain: 'The part of a website people see and click.',
+      items: ['React', 'JavaScript', 'HTML', 'CSS'],
+    },
+    {
+      title: 'Back-end & databases',
+      explain: 'The systems and data behind an app.',
+      items: ['Node.js', 'Express', 'PostgreSQL', 'SQL', 'Firebase'],
+    },
+    {
+      title: 'Mobile',
+      explain: 'Apps for phones.',
+      items: ['Flutter', 'Dart', 'Mapbox'],
+    },
+    {
+      title: 'Tools',
+      explain: 'How I build, save and ship code.',
+      items: ['Git', 'GitHub', 'VS Code', 'Claude Code'],
+    },
+  ],
+}
+
+export const contact = {
+  label: '04 / Contact',
+  heading: "Let's work together.",
+  text: "I'm available now for an OJT or internship as a full-stack developer. Send me a message and I'll reply within a day.",
+  success: "Thanks! I'll get back to you within a day.",
+  failure: 'Something went wrong. Email me directly at michaeladrian.severino@gmail.com.',
+  noFormText: 'The fastest way to reach me is by email.',
+}
