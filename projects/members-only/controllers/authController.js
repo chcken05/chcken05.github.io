@@ -1,5 +1,6 @@
 const bcrypt = require('bcryptjs');
 const { body, validationResult } = require('express-validator');
+const passport = require('passport');
 const db = require('../db/queries');
 
 // Rules for the sign-up form
@@ -9,7 +10,7 @@ const validateSignUp = [
   body('lastName').trim().notEmpty().withMessage('Last name is required.')
     .isLength({ max: 100 }).withMessage('Last name must be 100 characters or fewer.'),
   body('username').trim().isEmail().withMessage('Enter a valid email address.')
-    .normalizeEmail()
+    .toLowerCase()
     // Custom check: the email can't already be used by someone else
     .custom(async (value) => {
       const user = await db.getUserByUsername(value);
@@ -43,7 +44,33 @@ async function signUpPost(req, res) {
   res.redirect('/log-in');
 }
 
+function logInGet(req, res) {
+  // Passport puts failure messages in req.session.messages (because of failureMessage: true)
+  const messages = req.session.messages || [];
+  req.session.messages = [];
+  res.render('log-in', {
+    title: 'Log in',
+    errors: messages.map((msg) => ({ msg })),
+  });
+}
+
+const logInPost = passport.authenticate('local', {
+  successRedirect: '/',
+  failureRedirect: '/log-in',
+  failureMessage: true,
+});
+
+function logOut(req, res, next) {
+  req.logout((err) => {
+    if (err) return next(err);
+    res.redirect('/');
+  });
+}
+
 module.exports = {
+  logInGet,
+  logInPost,
+  logOut,
   signUpGet,
   signUpPost: [validateSignUp, signUpPost],
 };
