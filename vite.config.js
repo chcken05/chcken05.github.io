@@ -5,4 +5,7 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   base: '/',
   plugins: [react()],
+  // projects/ holds separate apps with their own package.json. Keep Vite out of them.
+  optimizeDeps: { entries: ['index.html'] },
+  server: { watch: { ignored: ['**/projects/**'] } },
 })
