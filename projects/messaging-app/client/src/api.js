@@ -92,3 +92,15 @@ export function sendMessage(username, body) {
     body: JSON.stringify({ body }),
   })
 }
+
+export function getUser(username) {
+  return request(`/users/${encodeURIComponent(username)}`)
+}
+
+export function getMe() {
+  return request('/users/me')
+}
+
+export function updateProfile(fields) {
+  return request('/users/me', { method: 'PUT', body: JSON.stringify(fields) })
+}

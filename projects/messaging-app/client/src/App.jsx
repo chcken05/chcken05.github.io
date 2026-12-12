@@ -8,6 +8,8 @@ import ChatsLayout from './pages/ChatsLayout.jsx'
 import NoChatSelected from './pages/NoChatSelected.jsx'
 import ChatView from './pages/ChatView.jsx'
 import NewChatPage from './pages/NewChatPage.jsx'
+import ProfilePage from './pages/ProfilePage.jsx'
+import EditProfilePage from './pages/EditProfilePage.jsx'
 
 function App() {
   // The logged-in user, or null. Read from localStorage so a refresh keeps you logged in.
@@ -37,7 +39,9 @@ function App() {
             <NavLink to="/" end>Chats</NavLink>
             <NavLink to="/new">New chat</NavLink>
             <button type="button" className="button-ghost" onClick={handleLogout}>Log out</button>
-            <Avatar user={user} size={34} />
+            <Link to={`/users/${user.username}`} className="nav-avatar" aria-label="Your profile">
+              <Avatar user={user} size={34} />
+            </Link>
           </nav>
         )}
       </header>
@@ -51,6 +55,8 @@ function App() {
             <Route path="chats/:username" element={<ChatView user={user} />} />
           </Route>
           <Route path="/new" element={requireLogin(<NewChatPage />)} />
+          <Route path="/users/:username" element={requireLogin(<ProfilePage user={user} />)} />
+          <Route path="/settings/profile" element={requireLogin(<EditProfilePage user={user} onUserUpdated={setUser} />)} />
           <Route path="*" element={<p className="empty-state">Page not found. <Link to="/">Go to your chats</Link></p>} />
         </Routes>
       </main>

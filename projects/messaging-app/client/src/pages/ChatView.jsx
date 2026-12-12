@@ -98,11 +98,13 @@ function Chat({ user, username, refreshConversations }) {
     <div className="chat">
       <header className="chat-head">
         <Link to="/" className="chat-back" aria-label="Back to chats">←</Link>
-        <Avatar user={otherUser} size={38} />
-        <div>
-          <strong>{otherUser.displayName}</strong>
-          <span className="muted">@{otherUser.username}</span>
-        </div>
+        <Link to={`/users/${otherUser.username}`} className="chat-person">
+          <Avatar user={otherUser} size={38} />
+          <span>
+            <strong>{otherUser.displayName}</strong>
+            <span className="muted">@{otherUser.username}</span>
+          </span>
+        </Link>
       </header>
 
       <ol className="message-list" ref={listRef} aria-live="polite" aria-label={`Messages with ${otherUser.displayName}`}>
