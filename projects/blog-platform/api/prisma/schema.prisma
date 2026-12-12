@@ -1,0 +1,43 @@
+// The database tables for the blog. After changing this file, run:
+//   npx prisma migrate dev --name what-you-changed
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// The author who writes posts. There is no public sign-up: the seed script creates the author.
+model User {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  posts        Post[]
+}
+
+model Post {
+  id          Int       @id @default(autoincrement())
+  title       String
+  body        String
+  published   Boolean   @default(false)
+  publishedAt DateTime? // empty until the post is published for the first time
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  authorId    Int
+  author      User      @relation(fields: [authorId], references: [id])
+  comments    Comment[]
+}
+
+// Readers comment with just a name, no account needed
+model Comment {
+  id        Int      @id @default(autoincrement())
+  name      String
+  body      String
+  createdAt DateTime @default(now())
+  postId    Int
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+}
