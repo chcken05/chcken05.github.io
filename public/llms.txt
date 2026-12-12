@@ -1,0 +1,22 @@
+# Michael Adrian Severino
+
+> Computer Science student at City College of Angeles (Angeles City, Pampanga, Philippines), available now for an OJT / internship as a full-stack developer. Open to on-site, hybrid or remote.
+
+## Work
+
+- KOMYUT: team thesis project. A carpooling app that helps CCA students share rides to campus. Built with Flutter, Firebase, Mapbox, GCash and live GPS.
+- Full-stack web apps built through The Odin Project: Odin-Book, Blog Platform, Messaging App, File Uploader, Members Only and Where's Waldo (React, Node.js, PostgreSQL).
+
+## Skills
+
+- Front-end: React, JavaScript, HTML, CSS
+- Back-end and databases: Node.js, Express, PostgreSQL, SQL, Firebase
+- Mobile: Flutter, Dart, Mapbox
+- Tools: Git, GitHub, VS Code, Claude Code
+
+## Links
+
+- [Portfolio](https://chcken05.github.io/)
+- [Contact](https://chcken05.github.io/#contact)
+- [GitHub](https://github.com/chcken05)
+- [CV](https://chcken05.github.io/cv.pdf)
