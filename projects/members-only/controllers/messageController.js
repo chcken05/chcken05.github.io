@@ -30,8 +30,14 @@ async function newMessagePost(req, res) {
   res.redirect('/');
 }
 
+async function deleteMessagePost(req, res) {
+  await db.deleteMessage(req.params.id);
+  res.redirect('/');
+}
+
 module.exports = {
   messageList,
+  deleteMessagePost,
   newMessageGet,
   newMessagePost: [validateMessage, newMessagePost],
 };

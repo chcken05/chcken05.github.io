@@ -39,5 +39,16 @@ app.use('/', messageRouter);
 app.use('/', authRouter);
 app.use('/', clubRouter);
 
+// Any page that doesn't exist
+app.use((req, res) => {
+  res.status(404).render('error', { title: 'Page not found', message: "That page doesn't exist." });
+});
+
+// Any error thrown in a route ends up here
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).render('error', { title: 'Something went wrong', message: 'Please try again.' });
+});
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Members Only running at http://localhost:${PORT}`));

@@ -31,6 +31,12 @@
             Anonymous member
           <% } %>
         </p>
+        <% if (currentUser && currentUser.is_admin) { %>
+          <form action="/messages/<%= message.id %>/delete" method="POST"
+                onsubmit="return confirm('Delete this message?')">
+            <button type="submit" class="danger">Delete</button>
+          </form>
+        <% } %>
       </li>
     <% }) %>
   </ul>
