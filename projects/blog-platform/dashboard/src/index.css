@@ -71,6 +71,10 @@ h3 {
   padding: 60px 0;
 }
 
+.status.error {
+  color: var(--error);
+}
+
 /* ---------- Header ---------- */
 .site-header {
   background: var(--surface);

@@ -19,6 +19,10 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
+
+      <footer className="site-footer">
+        <div className="container">Written in the Blog Dashboard · Built for The Odin Project</div>
+      </footer>
     </>
   )
 }

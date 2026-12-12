@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getPosts } from '../api.js'
 import { formatDate } from '../formatDate.js'
+import { usePageTitle } from '../usePageTitle.js'
+import LoadError from '../components/LoadError.jsx'
 
 // The first part of a post, for the list
 function excerpt(text, maxLength = 180) {
@@ -13,6 +15,7 @@ function PostList() {
   const [posts, setPosts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  usePageTitle('')
 
   useEffect(() => {
     getPosts()
@@ -22,7 +25,7 @@ function PostList() {
   }, [])
 
   if (loading) return <p className="status">Loading posts…</p>
-  if (error) return <p className="status error" role="alert">{error}</p>
+  if (error) return <LoadError message={error} />
   if (posts.length === 0) return <p className="status">No posts yet. Check back soon.</p>
 
   return (

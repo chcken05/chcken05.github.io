@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getPost } from '../api.js'
 import { formatDate } from '../formatDate.js'
+import { usePageTitle } from '../usePageTitle.js'
+import LoadError from '../components/LoadError.jsx'
 import CommentForm from '../components/CommentForm.jsx'
 import NotFound from './NotFound.jsx'
 
@@ -10,6 +12,7 @@ function PostPage() {
   const [post, setPost] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  usePageTitle(post?.title)
 
   useEffect(() => {
     getPost(postId)
@@ -25,7 +28,7 @@ function PostPage() {
 
   if (loading) return <p className="status">Loading post…</p>
   if (error?.status === 404) return <NotFound />
-  if (error) return <p className="status error" role="alert">{error.message}</p>
+  if (error) return <LoadError message={error.message} />
 
   return (
     <article>

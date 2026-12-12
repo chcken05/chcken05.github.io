@@ -105,6 +105,18 @@ h3 {
   color: var(--error);
 }
 
+.status button {
+  margin-top: 8px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
 /* ---------- Post list ---------- */
 .post-list {
   list-style: none;

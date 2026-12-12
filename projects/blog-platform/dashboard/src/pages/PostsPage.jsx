@@ -2,19 +2,23 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getPosts, updatePost } from '../api.js'
 import { formatDate } from '../formatDate.js'
+import { usePageTitle } from '../usePageTitle.js'
+import LoadError from '../components/LoadError.jsx'
 
 const READER_URL = import.meta.env.VITE_READER_URL || 'http://localhost:5174'
 
 function PostsPage() {
   const [posts, setPosts] = useState([])
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
+  const [loadError, setLoadError] = useState('') // the list couldn't load at all
+  const [error, setError] = useState('') // a publish button failed
+  usePageTitle('Your posts')
   const [busyId, setBusyId] = useState(null) // the post whose button is working
 
   useEffect(() => {
     getPosts()
       .then(setPosts)
-      .catch((err) => setError(err.message))
+      .catch((err) => setLoadError(err.message))
       .finally(() => setLoading(false))
   }, [])
 
@@ -37,6 +41,7 @@ function PostsPage() {
   }
 
   if (loading) return <p className="status">Loading your posts…</p>
+  if (loadError) return <LoadError message={loadError} />
 
   const publishedCount = posts.filter((post) => post.published).length
 
@@ -53,7 +58,7 @@ function PostsPage() {
       </div>
 
       {error && <p className="form-errors" role="alert">{error}</p>}
-      {posts.length === 0 && !error && <p className="status">No posts yet. Write your first one!</p>}
+      {posts.length === 0 && <p className="status">No posts yet. Write your first one!</p>}
 
       <ul className="post-list">
         {posts.map((post) => (

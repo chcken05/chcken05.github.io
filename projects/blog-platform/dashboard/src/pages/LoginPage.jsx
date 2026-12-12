@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { login, saveLogin } from '../api.js'
+import { usePageTitle } from '../usePageTitle.js'
 
 function LoginPage({ onLogin }) {
   const [searchParams] = useSearchParams()
@@ -8,6 +9,7 @@ function LoginPage({ onLogin }) {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [sending, setSending] = useState(false)
+  usePageTitle('Log in')
 
   async function handleSubmit(event) {
     event.preventDefault()

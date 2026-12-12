@@ -3,6 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { deletePost, getPost, updatePost } from '../api.js'
 import PostForm from '../components/PostForm.jsx'
 import CommentItem from '../components/CommentItem.jsx'
+import LoadError from '../components/LoadError.jsx'
+import { usePageTitle } from '../usePageTitle.js'
 
 function EditPostPage() {
   const { postId } = useParams()
@@ -11,6 +13,7 @@ function EditPostPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [deleting, setDeleting] = useState(false)
+  usePageTitle(post ? `Edit: ${post.title}` : 'Edit post')
 
   useEffect(() => {
     getPost(postId)
@@ -47,12 +50,15 @@ function EditPostPage() {
 
   if (loading) return <p className="status">Loading post…</p>
   if (!post) {
-    return (
-      <div className="status">
-        <p role="alert">{error}</p>
-        <Link to="/">← Back to your posts</Link>
-      </div>
-    )
+    if (error === 'Post not found') {
+      return (
+        <div className="status">
+          <p role="alert">That post doesn't exist.</p>
+          <Link to="/">← Back to your posts</Link>
+        </div>
+      )
+    }
+    return <LoadError message={error} />
   }
 
   return (
