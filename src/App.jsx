@@ -1,5 +1,7 @@
 import Hero from './components/Hero/Hero'
+import HowIBuild from './components/HowIBuild/HowIBuild'
 import Nav from './components/Nav/Nav'
+import Skills from './components/Skills/Skills'
 import Work from './components/Work/Work'
 
 export default function App() {
@@ -12,6 +14,8 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <Work />
+        <HowIBuild />
+        <Skills />
       </main>
     </div>
   )
