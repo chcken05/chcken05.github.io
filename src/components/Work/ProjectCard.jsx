@@ -15,6 +15,7 @@ export default function ProjectCard({ project, index }) {
             alt={`Screenshot of ${project.title}`}
             width={800}
             height={500}
+            previewable
           />
         </div>
         <div className={styles.body}>

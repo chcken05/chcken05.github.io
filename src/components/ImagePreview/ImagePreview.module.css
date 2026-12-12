@@ -1,0 +1,58 @@
+.dialog {
+  width: min(1100px, 100vw - 32px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  animation: show 200ms var(--ease);
+}
+
+.dialog::backdrop {
+  background: rgb(10 10 10 / 0.72);
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+.figure {
+  margin: 0;
+}
+
+.image {
+  width: 100%;
+  max-height: calc(100dvh - 120px);
+  object-fit: contain;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.caption {
+  margin-top: 12px;
+  color: #fff;
+  font-size: 15px;
+  text-align: center;
+}
+
+.close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-btn);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.close:hover {
+  background: var(--surface-muted);
+}

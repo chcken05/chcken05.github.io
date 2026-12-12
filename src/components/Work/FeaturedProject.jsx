@@ -48,6 +48,8 @@ export default function FeaturedProject({ project }) {
                 width={270}
                 height={570}
                 placeholder={`Screen ${i + 1}`}
+                previewable
+                showHint={false}
               />
             </div>
           </div>
