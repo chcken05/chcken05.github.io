@@ -3,6 +3,8 @@ const express = require('express');
 const cors = require('cors');
 const authRouter = require('./routes/authRouter');
 const userRouter = require('./routes/userRouter');
+const conversationRouter = require('./routes/conversationRouter');
+const messageRouter = require('./routes/messageRouter');
 
 // Without a secret, anyone could make their own valid login tokens
 if (!process.env.JWT_SECRET) {
@@ -21,6 +23,8 @@ app.get('/', (req, res) => {
 
 app.use('/auth', authRouter);
 app.use('/users', userRouter);
+app.use('/conversations', conversationRouter);
+app.use('/messages', messageRouter);
 
 // Any route that doesn't exist
 app.use((req, res) => {
