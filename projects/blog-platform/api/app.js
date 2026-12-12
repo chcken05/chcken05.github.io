@@ -1,6 +1,7 @@
 require('dotenv').config({ quiet: true });
 const express = require('express');
 const cors = require('cors');
+const postRouter = require('./routes/postRouter');
 
 const app = express();
 
@@ -11,6 +12,8 @@ app.use(express.json());
 app.get('/', (req, res) => {
   res.json({ message: 'Blog API is running' });
 });
+
+app.use('/posts', postRouter);
 
 // Any route that doesn't exist
 app.use((req, res) => {
