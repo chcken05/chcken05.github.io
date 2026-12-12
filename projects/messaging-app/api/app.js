@@ -1,6 +1,8 @@
 require('dotenv').config({ quiet: true });
 const express = require('express');
 const cors = require('cors');
+const authRouter = require('./routes/authRouter');
+const userRouter = require('./routes/userRouter');
 
 // Without a secret, anyone could make their own valid login tokens
 if (!process.env.JWT_SECRET) {
@@ -16,6 +18,9 @@ app.use(express.json());
 app.get('/', (req, res) => {
   res.json({ message: 'Messaging API is running' });
 });
+
+app.use('/auth', authRouter);
+app.use('/users', userRouter);
 
 // Any route that doesn't exist
 app.use((req, res) => {
