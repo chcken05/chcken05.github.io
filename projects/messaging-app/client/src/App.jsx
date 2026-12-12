@@ -37,7 +37,7 @@ function App() {
         {user && (
           <nav className="nav" aria-label="Main">
             <NavLink to="/" end>Chats</NavLink>
-            <NavLink to="/new">New chat</NavLink>
+            <NavLink to="/new" className="nav-new-chat">New chat</NavLink>
             <button type="button" className="button-ghost" onClick={handleLogout}>Log out</button>
             <Link to={`/users/${user.username}`} className="nav-avatar" aria-label="Your profile">
               <Avatar user={user} size={34} />

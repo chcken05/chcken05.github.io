@@ -572,6 +572,10 @@ button:disabled {
     display: inline-block;
   }
 
+  .inbox {
+    border-right: none;
+  }
+
   .chat-head,
   .message-list,
   .composer {
@@ -671,4 +675,34 @@ button:disabled {
 .swatch input:focus-visible + span {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+/* ---------- Connection problems ---------- */
+.reconnecting {
+  margin: 0;
+  padding: 8px 20px;
+  font-size: 14px;
+  background: #fffbeb;
+  color: #92400e;
+  border-top: 1px solid #fde68a;
+}
+
+.empty-state button {
+  margin-top: 4px;
+}
+
+/* ---------- Small phones: a tighter header ---------- */
+@media (max-width: 560px) {
+  .site-header {
+    padding: 0 12px;
+  }
+
+  /* The inbox has its own "+ New chat" button */
+  .nav-new-chat {
+    display: none;
+  }
+
+  .nav {
+    gap: 4px;
+  }
 }

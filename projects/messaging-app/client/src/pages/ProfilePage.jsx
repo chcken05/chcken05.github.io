@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { getUser } from '../api.js'
 import { usePageTitle } from '../usePageTitle.js'
 import Avatar from '../components/Avatar.jsx'
+import LoadError from '../components/LoadError.jsx'
 
 function formatJoined(isoString) {
   return new Date(isoString).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
@@ -11,23 +12,17 @@ function formatJoined(isoString) {
 // Anyone's profile. On your own profile there's an "Edit profile" button instead of "Message".
 function Profile({ user, username }) {
   const [profile, setProfile] = useState(null)
-  const [error, setError] = useState('')
+  const [error, setError] = useState(null)
   usePageTitle(profile?.displayName || 'Profile')
 
   useEffect(() => {
     getUser(username)
       .then(setProfile)
-      .catch((err) => setError(err.message))
+      .catch(setError)
   }, [username])
 
-  if (error) {
-    return (
-      <div className="empty-state">
-        <p role="alert">{error === 'User not found' ? 'That user doesn’t exist.' : error}</p>
-        <Link to="/">← Back to chats</Link>
-      </div>
-    )
-  }
+  if (error?.status === 404) return <LoadError message="That user doesn’t exist." />
+  if (error) return <LoadError message={error.message} canRetry />
   if (!profile) return <p className="empty-state muted">Loading profile…</p>
 
   const isMe = profile.id === user.id

@@ -4,6 +4,7 @@ import { getChat, sendMessage } from '../api.js'
 import { formatTime } from '../formatTime.js'
 import { usePageTitle } from '../usePageTitle.js'
 import Avatar from '../components/Avatar.jsx'
+import LoadError from '../components/LoadError.jsx'
 
 // How often to check for new messages, in milliseconds
 const CHAT_POLL_MS = 3000
@@ -20,7 +21,8 @@ function Chat({ user, username, refreshConversations }) {
   const [otherUser, setOtherUser] = useState(null)
   const [messages, setMessages] = useState([])
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
+  const [error, setError] = useState(null)
+  const [reconnecting, setReconnecting] = useState(false) // the last check for new messages failed
   const [draft, setDraft] = useState('')
   const [sendError, setSendError] = useState('')
   const [sending, setSending] = useState(false)
@@ -40,18 +42,21 @@ function Chat({ user, username, refreshConversations }) {
         setMessages(data.messages)
         lastId = data.messages.at(-1)?.id || 0
       })
-      .catch((err) => !stopped && setError(err.message))
+      .catch((err) => !stopped && setError(err))
       .finally(() => !stopped && setLoading(false))
 
     const timer = setInterval(async () => {
       if (document.hidden) return // don't poll while the tab is in the background
       try {
         const data = await getChat(username, lastId)
-        if (stopped || data.messages.length === 0) return
+        if (stopped) return
+        setReconnecting(false)
+        if (data.messages.length === 0) return
         lastId = data.messages.at(-1).id
         setMessages((current) => addNewMessages(current, data.messages))
       } catch {
-        // Keep the chat on screen and try again on the next tick
+        // Keep the chat on screen, show a small note and try again on the next tick
+        if (!stopped) setReconnecting(true)
       }
     }, CHAT_POLL_MS)
 
@@ -85,14 +90,8 @@ function Chat({ user, username, refreshConversations }) {
   }
 
   if (loading) return <p className="empty-state muted">Loading chat…</p>
-  if (error) {
-    return (
-      <div className="empty-state">
-        <p role="alert">{error}</p>
-        <Link to="/">← Back to chats</Link>
-      </div>
-    )
-  }
+  // 404 = no such user, 400 = that's you. Anything else (like the server being down) might work if you try again.
+  if (error) return <LoadError message={error.message} canRetry={![400, 404].includes(error.status)} />
 
   return (
     <div className="chat">
@@ -122,6 +121,10 @@ function Chat({ user, username, refreshConversations }) {
           )
         })}
       </ol>
+
+      {reconnecting && (
+        <p className="reconnecting" role="status">Can’t reach the server. Trying again…</p>
+      )}
 
       <form className="composer" onSubmit={handleSend}>
         {sendError && <p className="form-errors" role="alert">{sendError}</p>}
