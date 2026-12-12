@@ -75,7 +75,7 @@ export const work = {
         'A public blog for readers plus a private dashboard where authors write and publish.',
       tags: ['React', 'Node.js', 'PostgreSQL'],
       image: '/images/blog-platform.png',
-      codeUrl: '',
+      codeUrl: 'https://github.com/chcken05/chcken05.github.io/tree/main/projects/blog-platform',
       liveUrl: '',
     },
     {
