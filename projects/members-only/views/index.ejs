@@ -1,6 +1,38 @@
 <%- include('partials/head') %>
 <main class="container">
-  <h1>Members Only</h1>
-  <p>It works.</p>
+  <div class="page-top">
+    <div>
+      <h1>Messages</h1>
+      <% if (!currentUser) { %>
+        <p class="muted">Only members can see who wrote each message. <a href="/sign-up">Sign up</a> to join.</p>
+      <% } else if (!currentUser.is_member) { %>
+        <p class="muted">Authors are hidden. <a href="/join">Join the club</a> to see who wrote what.</p>
+      <% } %>
+    </div>
+    <% if (currentUser) { %>
+      <a href="/messages/new" class="button">Create a new message</a>
+    <% } %>
+  </div>
+
+  <% if (messages.length === 0) { %>
+    <p class="muted">No messages yet.</p>
+  <% } %>
+
+  <ul class="messages">
+    <% messages.forEach((message) => { %>
+      <li class="message">
+        <h2><%= message.title %></h2>
+        <p class="message-text"><%= message.text %></p>
+        <p class="meta">
+          <% if (currentUser && currentUser.is_member) { %>
+            <%= message.first_name %> <%= message.last_name %>
+            · <%= message.created_at.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) %>
+          <% } else { %>
+            Anonymous member
+          <% } %>
+        </p>
+      </li>
+    <% }) %>
+  </ul>
 </main>
 <%- include('partials/foot') %>

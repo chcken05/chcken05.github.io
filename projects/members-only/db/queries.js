@@ -28,10 +28,34 @@ async function makeAdmin(userId) {
   await pool.query('UPDATE users SET is_admin = true, is_member = true WHERE id = $1', [userId]);
 }
 
+// ---------- Messages ----------
+
+// Newest first, with the author's name joined in from the users table
+async function getAllMessages() {
+  const { rows } = await pool.query(`
+    SELECT messages.id, messages.title, messages.text, messages.created_at,
+           users.first_name, users.last_name
+    FROM messages
+    JOIN users ON users.id = messages.user_id
+    ORDER BY messages.created_at DESC
+  `);
+  return rows;
+}
+
+async function createMessage(title, text, userId) {
+  await pool.query('INSERT INTO messages (title, text, user_id) VALUES ($1, $2, $3)', [
+    title,
+    text,
+    userId,
+  ]);
+}
+
 module.exports = {
   getUserByUsername,
   getUserById,
   createUser,
   makeMember,
   makeAdmin,
+  getAllMessages,
+  createMessage,
 };

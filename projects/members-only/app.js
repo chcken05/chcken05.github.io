@@ -7,6 +7,7 @@ const pool = require('./db/pool');
 const passport = require('./config/passport');
 const authRouter = require('./routes/authRouter');
 const clubRouter = require('./routes/clubRouter');
+const messageRouter = require('./routes/messageRouter');
 
 const app = express();
 
@@ -34,7 +35,7 @@ app.use((req, res, next) => {
   next();
 });
 
-app.get('/', (req, res) => res.render('index', { title: 'Members Only' }));
+app.use('/', messageRouter);
 app.use('/', authRouter);
 app.use('/', clubRouter);
 
