@@ -1,3 +1,5 @@
+import Contact from './components/Contact/Contact'
+import Footer from './components/Footer/Footer'
 import Hero from './components/Hero/Hero'
 import HowIBuild from './components/HowIBuild/HowIBuild'
 import Nav from './components/Nav/Nav'
@@ -16,7 +18,9 @@ export default function App() {
         <Work />
         <HowIBuild />
         <Skills />
+        <Contact />
       </main>
+      <Footer />
     </div>
   )
 }

@@ -1,0 +1,27 @@
+.footer {
+  border-top: 1px solid var(--border);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.top {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.top:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

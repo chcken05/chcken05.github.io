@@ -175,6 +175,6 @@ export const contact = {
   heading: "Let's work together.",
   text: "I'm available now for an OJT or internship as a full-stack developer. Send me a message and I'll reply within a day.",
   success: "Thanks! I'll get back to you within a day.",
-  failure: 'Something went wrong. Email me directly at michaeladrian.severino@gmail.com.',
-  noFormText: 'The fastest way to reach me is by email.',
+  // The failure message appends the email address from `person.email`.
+  failure: 'Something went wrong. Email me directly at',
 }

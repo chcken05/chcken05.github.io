@@ -1,0 +1,22 @@
+.section {
+  padding-top: var(--section);
+  padding-bottom: calc(var(--section) * 0.75);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.single {
+  max-width: 560px;
+}
+
+@media (max-width: 900px) {
+  .columns {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}

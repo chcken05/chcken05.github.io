@@ -1,5 +1,6 @@
 .section {
-  padding-block: var(--section);
+  /* Contact below shares the same background, so one gap of --section is enough */
+  padding-top: var(--section);
 }
 
 .groups {
