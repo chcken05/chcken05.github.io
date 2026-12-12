@@ -83,7 +83,7 @@ export const work = {
       description: 'Sign up, set up a profile and send private messages in real time.',
       tags: ['React', 'Node.js', 'PostgreSQL'],
       image: '/images/messaging-app.png',
-      codeUrl: '',
+      codeUrl: 'https://github.com/chcken05/chcken05.github.io/tree/main/projects/messaging-app',
       liveUrl: '',
     },
     {
