@@ -71,3 +71,24 @@ export function signup(fields) {
 export function login(username, password) {
   return request('/auth/login', { method: 'POST', body: JSON.stringify({ username, password }) })
 }
+
+export function searchUsers(search) {
+  return request(`/users?search=${encodeURIComponent(search)}`)
+}
+
+export function getConversations() {
+  return request('/conversations')
+}
+
+// Without "after": the latest messages. With "after": only messages newer than that id.
+export function getChat(username, after) {
+  const query = after ? `?after=${after}` : ''
+  return request(`/messages/${encodeURIComponent(username)}${query}`)
+}
+
+export function sendMessage(username, body) {
+  return request(`/messages/${encodeURIComponent(username)}`, {
+    method: 'POST',
+    body: JSON.stringify({ body }),
+  })
+}

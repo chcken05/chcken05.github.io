@@ -4,7 +4,10 @@ import { clearLogin, getSavedUser } from './api.js'
 import Avatar from './components/Avatar.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import SignupPage from './pages/SignupPage.jsx'
-import ChatsPage from './pages/ChatsPage.jsx'
+import ChatsLayout from './pages/ChatsLayout.jsx'
+import NoChatSelected from './pages/NoChatSelected.jsx'
+import ChatView from './pages/ChatView.jsx'
+import NewChatPage from './pages/NewChatPage.jsx'
 
 function App() {
   // The logged-in user, or null. Read from localStorage so a refresh keeps you logged in.
@@ -32,6 +35,7 @@ function App() {
         {user && (
           <nav className="nav" aria-label="Main">
             <NavLink to="/" end>Chats</NavLink>
+            <NavLink to="/new">New chat</NavLink>
             <button type="button" className="button-ghost" onClick={handleLogout}>Log out</button>
             <Avatar user={user} size={34} />
           </nav>
@@ -42,7 +46,11 @@ function App() {
         <Routes>
           <Route path="/login" element={loggedOutOnly(<LoginPage onLogin={setUser} />)} />
           <Route path="/signup" element={loggedOutOnly(<SignupPage onLogin={setUser} />)} />
-          <Route path="/" element={requireLogin(<ChatsPage user={user} />)} />
+          <Route path="/" element={requireLogin(<ChatsLayout user={user} />)}>
+            <Route index element={<NoChatSelected />} />
+            <Route path="chats/:username" element={<ChatView user={user} />} />
+          </Route>
+          <Route path="/new" element={requireLogin(<NewChatPage />)} />
           <Route path="*" element={<p className="empty-state">Page not found. <Link to="/">Go to your chats</Link></p>} />
         </Routes>
       </main>
