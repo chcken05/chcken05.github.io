@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { getPosts, updatePost } from '../api.js'
 import { formatDate } from '../formatDate.js'
 
@@ -48,10 +49,11 @@ function PostsPage() {
             {posts.length} {posts.length === 1 ? 'post' : 'posts'} · {publishedCount} published
           </p>
         </div>
+        <Link to="/posts/new" className="button">+ New post</Link>
       </div>
 
       {error && <p className="form-errors" role="alert">{error}</p>}
-      {posts.length === 0 && !error && <p className="status">No posts yet.</p>}
+      {posts.length === 0 && !error && <p className="status">No posts yet. Write your first one!</p>}
 
       <ul className="post-list">
         {posts.map((post) => (
@@ -60,7 +62,9 @@ function PostsPage() {
               <span className={post.published ? 'badge badge-published' : 'badge'}>
                 {post.published ? 'Published' : 'Draft'}
               </span>
-              <h2>{post.title}</h2>
+              <h2>
+                <Link to={`/posts/${post.id}/edit`}>{post.title}</Link>
+              </h2>
               <p className="meta">
                 {post.published ? `Published ${formatDate(post.publishedAt)}` : `Created ${formatDate(post.createdAt)}`}
                 {' · '}
@@ -73,6 +77,7 @@ function PostsPage() {
                   View on blog ↗
                 </a>
               )}
+              <Link to={`/posts/${post.id}/edit`}>Edit</Link>
               <button
                 type="button"
                 className="button-secondary"

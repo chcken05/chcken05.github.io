@@ -3,6 +3,8 @@ import { Link, Navigate, Route, Routes } from 'react-router-dom'
 import { clearLogin, getSavedUser } from './api.js'
 import LoginPage from './pages/LoginPage.jsx'
 import PostsPage from './pages/PostsPage.jsx'
+import NewPostPage from './pages/NewPostPage.jsx'
+import EditPostPage from './pages/EditPostPage.jsx'
 
 function App() {
   // The logged-in author, or null. Read from localStorage so a refresh keeps you logged in.
@@ -41,6 +43,8 @@ function App() {
             element={user ? <Navigate to="/" replace /> : <LoginPage onLogin={setUser} />}
           />
           <Route path="/" element={requireLogin(<PostsPage />)} />
+          <Route path="/posts/new" element={requireLogin(<NewPostPage />)} />
+          <Route path="/posts/:postId/edit" element={requireLogin(<EditPostPage />)} />
           <Route path="*" element={<p className="status">Page not found. <Link to="/">Go to your posts</Link></p>} />
         </Routes>
       </main>

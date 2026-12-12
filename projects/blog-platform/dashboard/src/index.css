@@ -287,3 +287,126 @@ ul.form-errors {
   border-radius: 8px;
   font-size: 14px;
 }
+
+.post-row h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.post-row h2 a:hover {
+  color: var(--accent);
+}
+
+.back-link {
+  font-size: 14px;
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.hint {
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.form .checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.form .checkbox input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.form button[type='submit'] {
+  align-self: flex-start;
+}
+
+.login .form button[type='submit'] {
+  align-self: stretch;
+}
+
+.button-danger {
+  background: var(--surface);
+  color: var(--error);
+  border-color: #fecaca;
+}
+
+.button-danger:hover {
+  background: var(--error-bg);
+}
+
+.button-small {
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* ---------- Comments on the edit page ---------- */
+.comments {
+  margin-top: 48px;
+}
+
+.comments h2 {
+  font-size: 20px;
+}
+
+.comment-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.comment {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.comment strong {
+  color: var(--ink);
+}
+
+.comment-body {
+  margin: 4px 0 0;
+  white-space: pre-line;
+}
+
+.comment-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.comment-edit label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.comment-edit input,
+.comment-edit textarea {
+  font: inherit;
+  padding: 8px 12px;
+  border: 1px solid #d6d3d1;
+  border-radius: 8px;
+}
