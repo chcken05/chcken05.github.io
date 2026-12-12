@@ -1,10 +1,16 @@
+import Hero from './components/Hero/Hero'
+import Nav from './components/Nav/Nav'
+
 export default function App() {
   return (
-    <>
+    <div id="top">
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <main id="main" tabIndex={-1}></main>
-    </>
+      <Nav />
+      <main id="main" tabIndex={-1}>
+        <Hero />
+      </main>
+    </div>
   )
 }
