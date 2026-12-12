@@ -99,7 +99,7 @@ export const work = {
       description: 'A private message board with secure sign-up and login.',
       tags: ['Node.js', 'PostgreSQL'],
       image: '/images/members-only.png',
-      codeUrl: '',
+      codeUrl: 'https://github.com/chcken05/chcken05.github.io/tree/main/projects/members-only',
       liveUrl: '',
     },
     {

@@ -17,7 +17,9 @@ a {
 .container {
   max-width: 760px;
   margin: 0 auto;
-  padding: 0 20px;
+  /* Only left/right, so it doesn't cancel main's top/bottom padding */
+  padding-left: 20px;
+  padding-right: 20px;
 }
 
 .narrow {
