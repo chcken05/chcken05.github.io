@@ -1,6 +1,6 @@
 .hero {
   padding-top: clamp(72px, 12vw, 140px);
-  padding-bottom: var(--section);
+  padding-bottom: calc(var(--section) / 3);
 }
 
 /* One orchestrated page-load sequence: each line rises in after the previous one. */

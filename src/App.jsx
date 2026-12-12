@@ -1,5 +1,6 @@
 import Hero from './components/Hero/Hero'
 import Nav from './components/Nav/Nav'
+import Work from './components/Work/Work'
 
 export default function App() {
   return (
@@ -10,6 +11,7 @@ export default function App() {
       <Nav />
       <main id="main" tabIndex={-1}>
         <Hero />
+        <Work />
       </main>
     </div>
   )

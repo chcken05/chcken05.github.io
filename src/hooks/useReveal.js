@@ -6,7 +6,7 @@ const prefersReducedMotion = () =>
 
 /**
  * Reveals an element once when it scrolls into view.
- * Usage: const [ref, className] = useReveal()
+ * Usage: const [ref, className, isVisible] = useReveal()
  *        <div ref={ref} className={className} style={{ '--i': index }} />
  * The `--i` custom property staggers siblings by 60ms each.
  */
@@ -34,5 +34,5 @@ export function useReveal({ threshold = 0.15, rootMargin = '0px 0px -40px 0px' }
     return () => observer.disconnect()
   }, [visible, threshold, rootMargin])
 
-  return [ref, visible ? 'reveal is-visible' : 'reveal']
+  return [ref, visible ? 'reveal is-visible' : 'reveal', visible]
 }
