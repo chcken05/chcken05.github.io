@@ -33,15 +33,19 @@ function PostList() {
       <h1 className="page-title">Latest posts</h1>
       <ul className="post-list">
         {posts.map((post) => (
-          <li key={post.id} className="post-card">
-            <h2>
-              <Link to={`/posts/${post.id}`}>{post.title}</Link>
-            </h2>
-            <p className="meta">
-              {formatDate(post.publishedAt)} · {post._count.comments}{' '}
-              {post._count.comments === 1 ? 'comment' : 'comments'}
+          <li key={post.id} className="entry grid">
+            <p className="margin-note">
+              <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+              <span>
+                {post._count.comments} {post._count.comments === 1 ? 'comment' : 'comments'}
+              </span>
             </p>
-            <p>{excerpt(post.body)}</p>
+            <div>
+              <h2>
+                <Link to={`/posts/${post.id}`}>{post.title}</Link>
+              </h2>
+              <p className="excerpt">{excerpt(post.body)}</p>
+            </div>
           </li>
         ))}
       </ul>

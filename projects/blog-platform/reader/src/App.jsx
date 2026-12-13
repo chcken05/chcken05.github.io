@@ -12,7 +12,7 @@ function App() {
         </div>
       </header>
 
-      <main className="container">
+      <main className="container grid">
         <Routes>
           <Route path="/" element={<PostList />} />
           <Route path="/posts/:postId" element={<PostPage />} />

@@ -1,18 +1,23 @@
-/* ---------- Colors and fonts ---------- */
+/* ---------- Colors and fonts ----------
+   The same paper and ink as the reader site ("Margin Notes"),
+   but set up for work: a sans-serif for the interface, ruled rows, outlined buttons. */
 :root {
-  --bg: #f5f5f4;
-  --surface: #ffffff;
-  --ink: #1c1917;
-  --text: #44403c;
-  --muted: #6b6560;
-  --border: #e7e5e4;
-  --accent: #b45309;
-  --success: #15803d;
-  --success-bg: #f0fdf4;
-  --error: #b91c1c;
-  --error-bg: #fef2f2;
+  --paper: #f2ebd9;
+  --sheet: #faf6ec; /* forms and fields */
+  --ink: #1f2433;
+  --text: #2e3342;
+  --pencil: #6b6658;
+  --rule: #d9cfb8;
+  --field-line: #8f866f; /* field borders (3:1 against the sheet) */
+  --green: #2f5d4e;
+  --green-dark: #22463a;
+  --green-tint: #e1e8dc;
+  --error: #9b2c2c;
+  --error-tint: #f3ddd5;
+  --notice-tint: #ecdfb9;
 
-  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --serif: 'Literata', Georgia, 'Times New Roman', serif;
+  --sans: 'Work Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 * {
@@ -21,31 +26,37 @@
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--paper);
   color: var(--text);
   font-family: var(--sans);
   font-size: 16px;
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--accent);
+  color: var(--green);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--green-dark);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--green);
   outline-offset: 2px;
 }
 
 .container {
-  max-width: 880px;
+  max-width: 920px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
 }
 
 main.container {
-  padding-top: 40px;
-  padding-bottom: 80px;
+  padding-top: 44px;
+  padding-bottom: 96px;
 }
 
 h1,
@@ -56,19 +67,18 @@ h3 {
 }
 
 .muted {
-  color: var(--muted);
+  color: var(--pencil);
 }
 
 .meta {
-  color: var(--muted);
-  font-size: 14px;
+  color: var(--pencil);
+  font-size: 15px;
   margin: 0;
 }
 
 .status {
-  text-align: center;
-  color: var(--muted);
-  padding: 60px 0;
+  color: var(--pencil);
+  padding: 48px 0;
 }
 
 .status.error {
@@ -77,8 +87,8 @@ h3 {
 
 /* ---------- Header ---------- */
 .site-header {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  background: var(--ink);
+  color: var(--sheet);
 }
 
 .header-row {
@@ -86,20 +96,50 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-top: 12px;
-  padding-bottom: 12px;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
 
 .logo {
-  font-weight: 700;
-  font-size: 18px;
-  color: var(--ink);
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--sheet);
   text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--sheet);
+}
+
+.site-header :focus-visible {
+  outline-color: var(--sheet);
 }
 
 .logo,
 button {
   white-space: nowrap;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+}
+
+.header-user .muted {
+  color: #c9c3b3;
+}
+
+.header-user .button-secondary {
+  background: transparent;
+  color: var(--sheet);
+  border-color: #8d8b84;
+}
+
+.header-user .button-secondary:hover {
+  background: #343a4b;
 }
 
 /* Not enough room on small phones for "Logged in as ..." */
@@ -109,13 +149,6 @@ button {
   }
 }
 
-.header-user {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 14px;
-}
-
 /* ---------- Page heading ---------- */
 .page-head {
   display: flex;
@@ -123,12 +156,14 @@ button {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 .page-title {
-  font-size: 30px;
-  letter-spacing: -0.02em;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 34px;
+  letter-spacing: -0.01em;
   margin: 0 0 4px;
 }
 
@@ -136,14 +171,12 @@ button {
   margin: 0;
 }
 
-/* ---------- Post list ---------- */
+/* ---------- Post list: a ruled table ---------- */
 .post-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  border-top: 2px solid var(--ink);
 }
 
 .post-row {
@@ -151,40 +184,55 @@ button {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 18px 20px;
+  gap: 12px 24px;
+  padding: 18px 4px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.post-row-main {
+  flex: 1 1 320px;
+  min-width: 0;
 }
 
 .post-row h2 {
-  font-size: 18px;
-  margin: 6px 0 2px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 20px;
+  margin: 4px 0 2px;
+}
+
+.post-row h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.post-row h2 a:hover {
+  color: var(--green);
+  text-decoration: underline;
 }
 
 .post-row-actions {
   display: flex;
   align-items: center;
-  gap: 16px;
-  font-size: 14px;
+  gap: 18px;
+  font-size: 15px;
 }
 
+/* Draft / Published */
 .badge {
   display: inline-block;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--muted);
-  border: 1px solid var(--border);
+  padding: 1px 8px;
+  border: 1px solid var(--pencil);
+  border-radius: 2px;
+  color: var(--pencil);
 }
 
 .badge-published {
-  background: var(--success-bg);
-  color: var(--success);
-  border-color: #bbf7d0;
+  border-color: var(--green);
+  background: var(--green-tint);
+  color: var(--green);
 }
 
 /* ---------- Buttons ---------- */
@@ -197,121 +245,126 @@ button,
   font-weight: 600;
   font-size: 15px;
   cursor: pointer;
-  border: 1px solid var(--ink);
-  border-radius: 8px;
-  padding: 8px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  padding: 8px 18px;
   min-height: 44px;
   background: var(--ink);
-  color: var(--surface);
+  color: var(--sheet);
   text-decoration: none;
 }
 
 button:hover,
 .button:hover {
-  background: #44403c;
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+  color: var(--sheet);
 }
 
 .button-secondary {
-  background: var(--surface);
-  color: var(--ink);
-  border-color: #d6d3d1;
+  background: transparent;
+  color: var(--green);
+  border-color: var(--green);
 }
 
 .button-secondary:hover {
-  background: var(--bg);
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--sheet);
 }
 
-button:disabled {
+.button-danger {
+  background: transparent;
+  color: var(--error);
+  border-color: var(--error);
+}
+
+.button-danger:hover {
+  background: var(--error);
+  border-color: var(--error);
+  color: var(--sheet);
+}
+
+.button-small {
+  min-height: 36px;
+  padding: 3px 12px;
+  font-size: 14px;
+}
+
+button:disabled,
+button:disabled:hover {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
 /* ---------- Forms ---------- */
 .login {
-  max-width: 400px;
-  margin: 40px auto 0;
+  max-width: 420px;
+  margin: 32px auto 0;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 24px;
+  gap: 18px;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--green);
+  border-radius: 2px;
+  padding: 28px;
   margin-top: 20px;
 }
 
-.form label {
+.form label,
+.comment-edit label {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--ink);
 }
 
 .form input,
-.form textarea {
+.form textarea,
+.comment-edit input,
+.comment-edit textarea {
   font: inherit;
   font-weight: 400;
   padding: 10px 12px;
-  border: 1px solid #d6d3d1;
-  border-radius: 8px;
-  background: var(--surface);
+  border: 1px solid var(--field-line);
+  border-radius: 2px;
+  background: #fff;
   color: var(--ink);
 }
 
+.form input:focus,
+.form textarea:focus,
+.comment-edit input:focus,
+.comment-edit textarea:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 0;
+  border-color: var(--green);
+}
+
+/* The post text is long-form writing, so it gets the reading font */
 .form textarea {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.7;
   resize: vertical;
-}
-
-.form-errors {
-  margin: 0 0 16px;
-  padding: 12px 16px;
-  background: var(--error-bg);
-  color: var(--error);
-  border-radius: 8px;
-  font-size: 14px;
-}
-
-.form .form-errors {
-  margin: 0;
-}
-
-ul.form-errors {
-  padding-left: 32px;
-}
-
-.notice {
-  padding: 12px 16px;
-  background: #fffbeb;
-  color: #92400e;
-  border-radius: 8px;
-  font-size: 14px;
-}
-
-.post-row h2 a {
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.post-row h2 a:hover {
-  color: var(--accent);
-}
-
-.back-link {
-  font-size: 14px;
-  text-decoration: none;
-  display: inline-block;
-  margin-bottom: 12px;
 }
 
 .hint {
   font-weight: 400;
-  font-size: 13px;
-  color: var(--muted);
+  font-size: 14px;
+  color: var(--pencil);
 }
 
 .form .checkbox {
@@ -325,7 +378,7 @@ ul.form-errors {
   width: 20px;
   height: 20px;
   margin: 0;
-  accent-color: var(--ink);
+  accent-color: var(--green);
 }
 
 .form button[type='submit'] {
@@ -336,51 +389,58 @@ ul.form-errors {
   align-self: stretch;
 }
 
-.button-danger {
-  background: var(--surface);
+.form-errors {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--error);
+  background: var(--error-tint);
   color: var(--error);
-  border-color: #fecaca;
+  font-size: 15px;
 }
 
-.button-danger:hover {
-  background: var(--error-bg);
+.form .form-errors {
+  margin: 0;
 }
 
-.button-small {
-  min-height: 36px;
-  padding: 4px 12px;
-  font-size: 14px;
+ul.form-errors {
+  padding-left: 34px;
 }
 
-.actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 8px;
+.notice {
+  padding: 12px 16px;
+  border-left: 3px solid #7a5a12;
+  background: var(--notice-tint);
+  color: #5c430c;
+  font-size: 15px;
+}
+
+.back-link {
+  font-size: 15px;
+  display: inline-block;
+  margin-bottom: 14px;
 }
 
 /* ---------- Comments on the edit page ---------- */
 .comments {
-  margin-top: 48px;
+  margin-top: 56px;
 }
 
 .comments h2 {
-  font-size: 20px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 24px;
 }
 
 .comment-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  border-top: 2px solid var(--ink);
 }
 
 .comment {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px 20px;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--rule);
 }
 
 .comment strong {
@@ -396,21 +456,4 @@ ul.form-errors {
   display: flex;
   flex-direction: column;
   gap: 12px;
-}
-
-.comment-edit label {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.comment-edit input,
-.comment-edit textarea {
-  font: inherit;
-  padding: 8px 12px;
-  border: 1px solid #d6d3d1;
-  border-radius: 8px;
 }

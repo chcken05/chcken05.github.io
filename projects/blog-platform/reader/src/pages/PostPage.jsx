@@ -31,12 +31,13 @@ function PostPage() {
   if (error) return <LoadError message={error.message} />
 
   return (
-    <article>
+    <article className="grid">
       <Link to="/" className="back-link">← All posts</Link>
-      <h1 className="page-title">{post.title}</h1>
-      <p className="meta">
-        By {post.author.username} · {formatDate(post.publishedAt)}
+      <p className="margin-note post-meta">
+        <span>By {post.author.username}</span>
+        <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
       </p>
+      <h1 className="page-title">{post.title}</h1>
       <div className="post-body">
         {/* A blank line in the text starts a new paragraph */}
         {post.body.split(/\n\s*\n/).map((paragraph, index) => (
@@ -44,16 +45,17 @@ function PostPage() {
         ))}
       </div>
 
-      <section className="comments" aria-labelledby="comments-heading">
+      <section className="comments grid" aria-labelledby="comments-heading">
         <h2 id="comments-heading">
           Comments ({post.comments.length})
         </h2>
         {post.comments.length === 0 && <p className="muted">No comments yet. Be the first!</p>}
         <ul className="comment-list">
           {post.comments.map((comment) => (
-            <li key={comment.id} className="comment">
-              <p className="meta">
-                <strong>{comment.name}</strong> · {formatDate(comment.createdAt)}
+            <li key={comment.id} className="comment grid">
+              <p className="margin-note">
+                <strong>{comment.name}</strong>
+                <time dateTime={comment.createdAt}>{formatDate(comment.createdAt)}</time>
               </p>
               <p className="comment-body">{comment.body}</p>
             </li>
