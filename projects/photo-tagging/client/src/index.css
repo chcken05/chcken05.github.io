@@ -1,0 +1,781 @@
+/* Lost at Central: styled like station signs.
+   Sign black and safety yellow for anything you act on or read at a glance,
+   a pale stone floor for the page, Overpass (a road-sign typeface) for text,
+   and Overpass Mono for the clock and the times board. */
+
+:root {
+  --sign: #161616;
+  --yellow: #ffd200;
+  --floor: #e6e8e4;
+  --paper: #fbfbf8;
+  --steel: #3a4148;
+  --muted: #4a5055;
+  --line: #c9cdc8;
+  --green: #0b7a43;
+  --green-light: #6fdc9c;
+  --red: #b3132b;
+  --red-light: #ff9b9b;
+  --mono: 'Overpass Mono', ui-monospace, monospace;
+  --radius: 6px;
+
+  font-family: 'Overpass', system-ui, sans-serif;
+  font-size: 106.25%; /* 17px body text */
+  line-height: 1.5;
+  color: var(--sign);
+  background: var(--floor);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+h1,
+h2 {
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 2.2rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--sign);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-color: var(--yellow);
+}
+
+img {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sign);
+  outline-offset: 2px;
+}
+
+/* On black, the focus ring is yellow */
+.signbar :focus-visible,
+.notice :focus-visible,
+.finish :focus-visible {
+  outline-color: var(--yellow);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 50;
+  padding: 8px 14px;
+  background: var(--yellow);
+  color: var(--sign);
+  font-weight: 800;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- The sign across the top ---------- */
+
+.signbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 20px;
+  background: var(--sign);
+  color: var(--paper);
+  border-bottom: 6px solid var(--yellow);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--paper);
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.roundel {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--sign);
+}
+
+.signbar nav {
+  display: flex;
+  gap: 4px;
+}
+
+.signbar nav a {
+  padding: 8px 12px;
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+
+.signbar nav a:hover {
+  background: var(--steel);
+}
+
+.signbar nav a.active {
+  background: var(--yellow);
+  color: var(--sign);
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 2px solid var(--sign);
+  border-radius: var(--radius);
+  background: var(--yellow);
+  color: var(--sign);
+  font: inherit;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--sign);
+  color: var(--yellow);
+}
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.button-big {
+  padding: 14px 28px;
+  font-size: 1.15rem;
+}
+
+.button-quiet {
+  padding: 8px 14px;
+  border: 2px solid currentColor;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--sign);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button-quiet:hover {
+  background: var(--sign);
+  color: var(--paper);
+}
+
+.button-quiet.on-dark {
+  color: var(--paper);
+}
+
+.button-quiet.on-dark:hover {
+  background: var(--paper);
+  color: var(--sign);
+}
+
+.error-text {
+  color: var(--red);
+  font-weight: 600;
+}
+
+/* ---------- Plain pages ---------- */
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+.page.narrow {
+  max-width: 640px;
+}
+
+.loading {
+  color: var(--muted);
+}
+
+/* ---------- Home ---------- */
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.intro h1 {
+  font-size: 2.6rem;
+  max-width: 16ch;
+}
+
+.intro p {
+  max-width: 44ch;
+  font-size: 1.1rem;
+}
+
+/* A slice of the station, as a preview */
+.intro-peek {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  object-position: 62% 55%;
+  border: 4px solid var(--sign);
+  border-radius: var(--radius);
+  background: var(--floor);
+}
+
+.home-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  align-items: start;
+}
+
+/* ---------- The lost travellers ---------- */
+
+.notice-list {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.traveller {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 12px 10px 10px;
+  background: var(--paper);
+  color: var(--sign);
+  border: 2px solid var(--sign);
+  border-radius: var(--radius);
+}
+
+.traveller img {
+  flex-shrink: 0;
+  width: 56px;
+  height: 70px;
+  object-fit: contain;
+  background: var(--floor);
+  border-radius: 4px;
+}
+
+.traveller-name {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.traveller-hint {
+  margin: 0;
+  line-height: 1.35;
+}
+
+.traveller.found {
+  border-color: var(--green);
+  box-shadow: inset 6px 0 0 var(--green);
+  padding-left: 16px;
+}
+
+.found-tag {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  vertical-align: 2px;
+}
+
+/* ---------- The game ---------- */
+
+.play {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'hud scene'
+    'notice scene';
+  gap: 0 20px;
+  padding: 20px;
+  align-items: start;
+}
+
+.hud {
+  grid-area: hud;
+  padding: 18px 20px 12px;
+  background: var(--sign);
+  color: var(--paper);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.clock {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--yellow);
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 10px 0 0;
+  font-weight: 600;
+}
+
+.status.good {
+  color: var(--green-light);
+}
+
+.status.bad {
+  color: var(--red-light);
+}
+
+.notice {
+  grid-area: notice;
+  margin-top: -1px; /* no hairline gap where it meets the clock */
+  padding: 8px 20px 20px;
+  background: var(--sign);
+  color: var(--paper);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.notice-title {
+  margin: 12px 0 4px;
+  padding-top: 14px;
+  border-top: 2px solid var(--steel);
+  font-size: 1.35rem;
+}
+
+.notice-help {
+  color: #d5d8d4;
+}
+
+.scene-frame {
+  grid-area: scene;
+  max-height: calc(100vh - 110px);
+  overflow: auto;
+  border: 4px solid var(--sign);
+  border-radius: var(--radius);
+  background: var(--floor);
+}
+
+.scene-inner {
+  position: relative;
+  width: max(100%, 900px);
+}
+
+.scene-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  user-select: none;
+}
+
+/* Where you clicked, while you choose who it is */
+.target {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  transform: translate(-50%, -50%);
+  border: 3px dashed var(--sign);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px var(--yellow),
+    inset 0 0 0 3px var(--yellow);
+  pointer-events: none;
+}
+
+/* Someone you found */
+.marker {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  transform: translate(-50%, -50%);
+  border: 4px solid var(--green);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #fff,
+    inset 0 0 0 2px #fff;
+  pointer-events: none;
+}
+
+.marker-tag {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+/* A wrong guess: a red ring that fades away */
+.miss {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border: 4px solid var(--red);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: miss 1.2s ease-out forwards;
+}
+
+@keyframes miss {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .miss {
+    animation: none;
+    opacity: 0.8;
+  }
+}
+
+/* "Who is this?" */
+.pick-menu {
+  position: absolute;
+  z-index: 5;
+  width: 210px;
+  background: var(--paper);
+  border: 3px solid var(--sign);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.pick-title {
+  margin: 0;
+  padding: 6px 12px;
+  background: var(--yellow);
+  font-weight: 800;
+}
+
+.pick-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+}
+
+.pick-menu li button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pick-menu li button:hover {
+  background: var(--floor);
+}
+
+.pick-menu li img {
+  width: 28px;
+  height: 35px;
+  object-fit: contain;
+}
+
+.pick-cancel {
+  display: block;
+  width: calc(100% - 12px);
+  margin: 0 6px 6px;
+  padding: 6px;
+  border: 2px solid var(--sign);
+  border-radius: 4px;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pick-cancel:hover {
+  background: var(--sign);
+  color: var(--paper);
+}
+
+/* ---------- Finished ---------- */
+
+.finish {
+  width: min(440px, calc(100vw - 32px));
+  padding: 28px;
+  border: 0;
+  border-top: 8px solid var(--yellow);
+  border-radius: var(--radius);
+  background: var(--sign);
+  color: var(--paper);
+}
+
+.finish::backdrop {
+  background: rgb(22 22 22 / 0.65);
+}
+
+.finish h2 {
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+}
+
+.finish-time {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 3.2rem;
+  line-height: 1.1;
+  color: var(--yellow);
+}
+
+.finish label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.finish input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--paper);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--sign);
+  font: inherit;
+}
+
+.finish .error-text {
+  color: var(--red-light);
+  margin: 8px 0 0;
+}
+
+.finish-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.finish .button {
+  border-color: var(--yellow);
+}
+
+.finish .button:hover {
+  border-color: var(--paper);
+}
+
+.finish .button-quiet {
+  color: var(--paper);
+}
+
+.finish .button-quiet:hover {
+  background: var(--paper);
+  color: var(--sign);
+}
+
+.finish-board {
+  margin: 18px 0 0;
+}
+
+.finish a {
+  color: var(--paper);
+}
+
+/* ---------- Fastest times, like a departures board ---------- */
+
+.board {
+  width: 100%;
+  margin-bottom: 20px;
+  border-collapse: collapse;
+  background: var(--sign);
+  color: var(--paper);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.board th {
+  padding: 8px 14px;
+  background: var(--yellow);
+  color: var(--sign);
+  font-family: 'Overpass', system-ui, sans-serif;
+  font-weight: 800;
+  text-align: left;
+}
+
+.board th:first-child {
+  width: 5.5rem;
+}
+
+.board td {
+  padding: 10px 14px;
+  border-top: 1px solid var(--steel);
+  color: var(--yellow);
+  font-weight: 500;
+}
+
+.board td.board-name {
+  color: var(--paper);
+  overflow-wrap: anywhere;
+}
+
+.board tr.you td {
+  background: var(--yellow);
+  color: var(--sign);
+  font-weight: 700;
+}
+
+.board-empty {
+  padding: 16px;
+  border: 2px dashed var(--steel);
+  border-radius: var(--radius);
+}
+
+.result {
+  padding: 12px 16px;
+  border-left: 6px solid var(--yellow);
+  background: var(--paper);
+  font-weight: 600;
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 900px) {
+  .intro,
+  .home-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro-peek {
+    height: 220px;
+  }
+
+  /* The notice comes first, then the clock sticks to the top while you search */
+  .play {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'notice'
+      'hud'
+      'scene';
+    padding: 12px;
+    gap: 0;
+  }
+
+  .notice {
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding-bottom: 12px;
+  }
+
+  .notice-title {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .hud {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 10px 16px;
+    border-radius: 0;
+    border-top: 2px solid var(--steel);
+  }
+
+  .clock {
+    font-size: 1.8rem;
+  }
+
+  .status {
+    margin: 0;
+  }
+
+  .scene-frame {
+    max-height: 72vh;
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+}
+
+@media (max-width: 560px) {
+  h1,
+  .intro h1 {
+    font-size: 1.9rem;
+  }
+
+  .signbar {
+    flex-wrap: wrap;
+    padding: 10px 12px;
+  }
+
+  .brand {
+    font-size: 1.15rem;
+  }
+
+  .board th,
+  .board td {
+    padding: 8px 10px;
+  }
+
+  .board-date {
+    display: none;
+  }
+}
