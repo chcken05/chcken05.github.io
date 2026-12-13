@@ -1,0 +1,75 @@
+// The database tables for the photo tagging game. After changing this file, run:
+//   npx prisma migrate dev --name what-you-changed && npx prisma generate
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// A picture to search. The image itself is a file in the client; imagePath points to it.
+model Scene {
+  id         Int         @id @default(autoincrement())
+  slug       String      @unique
+  title      String
+  imagePath  String
+  width      Int // the image's size in pixels, so the client can keep its shape
+  height     Int
+  characters Character[]
+  games      Game[]
+}
+
+// Someone hidden in a scene. Where they are is a box in fractions of the image
+// (0 = left/top edge, 1 = right/bottom edge), so it works at any display size.
+// The box never leaves the server: the client only learns if a guess was right.
+model Character {
+  id          Int         @id @default(autoincrement())
+  sceneId     Int
+  scene       Scene       @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+  name        String
+  hint        String // a short description shown in the list ("wears a red cap")
+  left        Float
+  top         Float
+  right       Float
+  bottom      Float
+  finds       Find[]
+}
+
+// One play of a scene. The server keeps the start and end time, so the time can't be faked.
+model Game {
+  id         String    @id @default(uuid())
+  sceneId    Int
+  scene      Scene     @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+  startedAt  DateTime  @default(now())
+  finishedAt DateTime?
+  finds      Find[]
+  score      Score?
+}
+
+// A character found during a game, and where it was clicked (to place the marker)
+model Find {
+  gameId      String
+  game        Game      @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  characterId Int
+  character   Character @relation(fields: [characterId], references: [id], onDelete: Cascade)
+  x           Float
+  y           Float
+  foundAt     DateTime  @default(now())
+
+  @@id([gameId, characterId])
+}
+
+// A finished game on the leaderboard. One per game.
+model Score {
+  id         Int      @id @default(autoincrement())
+  gameId     String   @unique
+  game       Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  playerName String
+  timeMs     Int
+  createdAt  DateTime @default(now())
+
+  @@index([timeMs])
+}
