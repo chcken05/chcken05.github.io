@@ -4,7 +4,7 @@ A blog in three parts: a **JSON API**, a **public site** where readers read post
 
 Built for the [Blog API project](https://www.theodinproject.com/lessons/node-path-nodejs-blog-api) in The Odin Project's Node.js course.
 
-![The author dashboard: drafts and published posts with Edit and Publish/Unpublish buttons](../../public/images/blog-platform.png)
+![The reader site: the latest posts, with each date and comment count in the left margin](../../public/images/blog-platform.png)
 
 ## Features
 

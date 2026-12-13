@@ -62,14 +62,6 @@ export const work = {
   filters: ['All', 'React', 'Node.js', 'PostgreSQL'],
   projects: [
     {
-      title: 'Odin-Book',
-      description: 'A Facebook-style social network: post, like, comment and follow.',
-      tags: ['React', 'Node.js', 'PostgreSQL'],
-      image: '/images/odin-book.png',
-      codeUrl: '',
-      liveUrl: '',
-    },
-    {
       title: 'Blog Platform',
       description:
         'A public blog for readers plus a private dashboard where authors write and publish.',
@@ -87,19 +79,27 @@ export const work = {
       liveUrl: '',
     },
     {
-      title: 'File Uploader',
-      description: 'Google Drive-style storage: upload files, organize folders, share with a link.',
-      tags: ['Node.js', 'PostgreSQL'],
-      image: '/images/file-uploader.png',
-      codeUrl: '',
-      liveUrl: '',
-    },
-    {
       title: 'Members Only',
       description: 'A private message board with secure sign-up and login.',
       tags: ['Node.js', 'PostgreSQL'],
       image: '/images/members-only.png',
       codeUrl: 'https://github.com/chcken05/chcken05.github.io/tree/main/projects/members-only',
+      liveUrl: '',
+    },
+    {
+      title: 'Odin-Book',
+      description: 'A Facebook-style social network: post, like, comment and follow.',
+      tags: ['React', 'Node.js', 'PostgreSQL'],
+      image: '/images/odin-book.png',
+      codeUrl: '',
+      liveUrl: '',
+    },
+    {
+      title: 'File Uploader',
+      description: 'Google Drive-style storage: upload files, organize folders, share with a link.',
+      tags: ['Node.js', 'PostgreSQL'],
+      image: '/images/file-uploader.png',
+      codeUrl: '',
       liveUrl: '',
     },
     {
