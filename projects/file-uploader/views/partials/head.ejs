@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> · File Uploader</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a href="/" class="logo">File Uploader</a>
+  <% if (currentUser) { %>
+    <nav class="header-user">
+      <span class="muted"><%= currentUser.username %></span>
+      <form action="/log-out" method="POST">
+        <button type="submit" class="button-secondary">Log out</button>
+      </form>
+    </nav>
+  <% } %>
+</header>

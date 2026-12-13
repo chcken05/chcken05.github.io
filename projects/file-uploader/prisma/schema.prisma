@@ -1,0 +1,71 @@
+// The database tables for the file uploader. After changing this file, run:
+//   npx prisma migrate dev --name what-you-changed && npx prisma generate
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  folders      Folder[]
+  files        File[]
+}
+
+// Folders can sit inside other folders. parentId is null for a folder at the top ("My files").
+// Deleting a folder deletes everything inside it.
+model Folder {
+  id         Int         @id @default(autoincrement())
+  name       String
+  createdAt  DateTime    @default(now())
+  ownerId    Int
+  owner      User        @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  parentId   Int?
+  parent     Folder?     @relation("FolderTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children   Folder[]    @relation("FolderTree")
+  files      File[]
+  shareLinks ShareLink[]
+
+  @@index([ownerId, parentId])
+}
+
+// An uploaded file. The file itself is stored in the database (data), up to 5 MB.
+// folderId is null for a file at the top ("My files").
+model File {
+  id        Int      @id @default(autoincrement())
+  name      String
+  size      Int // in bytes
+  mimeType  String
+  data      Bytes
+  createdAt DateTime @default(now())
+  ownerId   Int
+  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  folderId  Int?
+  folder    Folder?  @relation(fields: [folderId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId, folderId])
+}
+
+// A public link to one folder that works until expiresAt. The id is the secret part of the URL.
+model ShareLink {
+  id        String   @id @default(uuid())
+  folderId  Int
+  folder    Folder   @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+// Login sessions, stored by @quixo3/prisma-session-store
+model Session {
+  id        String   @id
+  sid       String   @unique
+  data      String
+  expiresAt DateTime
+}
