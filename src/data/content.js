@@ -52,9 +52,18 @@ export const work = {
     codeUrl: 'https://github.com/chcken05',
     demoUrl: '',
     images: [
-      { src: '/images/komyut-1.png', alt: 'KOMYUT app screen 1' },
-      { src: '/images/komyut-2.png', alt: 'KOMYUT app screen 2' },
-      { src: '/images/komyut-3.png', alt: 'KOMYUT app screen 3' },
+      {
+        src: '/images/komyut-1.webp',
+        alt: "KOMYUT ticket screen: the jeepney is boarding at the CCA pickup, a map shows it right there, and a button scans the jeepney's QR code.",
+      },
+      {
+        src: '/images/komyut-2.webp',
+        alt: "KOMYUT driver's ride in progress: the route on a map of Angeles City, the drop-off at Lakambini Street, the ₱52.00 fare, and End Ride and Cancel Ride buttons.",
+      },
+      {
+        src: '/images/komyut-3.webp',
+        alt: "KOMYUT live tracking: a passenger's trip on the map, arriving by 7:05 PM, with the tricycle driver's rating and the route from the CCA Main Gate.",
+      },
     ],
   },
   subheading: 'Full-stack web apps',
