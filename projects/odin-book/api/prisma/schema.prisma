@@ -1,0 +1,93 @@
+// The database tables for Odin-Book. After changing this file, run:
+//   npx prisma migrate dev --name what-you-changed && npx prisma generate
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique // lowercase, used in profile URLs
+  displayName  String
+  passwordHash String
+  bio          String   @default("")
+  avatarColor  String   @default("#4a6d96") // the circle behind the initials
+  isGuest      Boolean  @default(false) // the shared "try it as a guest" account
+  createdAt    DateTime @default(now())
+
+  posts     Post[]
+  comments  Comment[]
+  likes     Like[]
+  following Follow[]  @relation("follower") // people this user follows (or asked to)
+  followers Follow[]  @relation("following") // people who follow this user (or asked to)
+}
+
+// A follow starts as a request. The other person accepts it (or declines, which deletes it).
+model Follow {
+  followerId  Int
+  follower    User         @relation("follower", fields: [followerId], references: [id], onDelete: Cascade)
+  followingId Int
+  following   User         @relation("following", fields: [followingId], references: [id], onDelete: Cascade)
+  status      FollowStatus @default(PENDING)
+  createdAt   DateTime     @default(now())
+
+  @@id([followerId, followingId])
+  @@index([followingId, status])
+}
+
+enum FollowStatus {
+  PENDING
+  ACCEPTED
+}
+
+model Post {
+  id        Int       @id @default(autoincrement())
+  authorId  Int
+  author    User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  text      String
+  imageId   String?   @unique
+  image     Image?    @relation(fields: [imageId], references: [id], onDelete: SetNull)
+  createdAt DateTime  @default(now())
+  comments  Comment[]
+  likes     Like[]
+
+  @@index([authorId, createdAt])
+}
+
+// A photo attached to a post, kept in the database. The id is a random uuid,
+// because <img> tags can't send a login token: knowing the id is what lets you see it.
+model Image {
+  id        String   @id @default(uuid())
+  mimeType  String
+  size      Int
+  data      Bytes
+  createdAt DateTime @default(now())
+  post      Post?
+}
+
+model Like {
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  postId    Int
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, postId])
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  postId    Int
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  authorId  Int
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  text      String
+  createdAt DateTime @default(now())
+
+  @@index([postId, createdAt])
+}
