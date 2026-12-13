@@ -1,20 +1,21 @@
 <%- include('partials/head') %>
 <main class="auth-page">
   <h1>Create an account</h1>
+  <p class="muted">Store files up to 5 MB, sort them into folders and share a folder with a link.</p>
   <%- include('partials/errors') %>
-  <form action="/sign-up" method="POST" class="form">
+  <form action="/sign-up" method="POST" class="form card">
     <label for="email">Email</label>
     <input id="email" name="email" type="email" value="<%= values.email || '' %>" autocomplete="email" required>
 
     <label for="password">Password</label>
-    <input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required>
-    <span class="hint">At least 8 characters</span>
+    <input id="password" name="password" type="password" minlength="8" autocomplete="new-password" aria-describedby="password-hint" required>
+    <span class="hint" id="password-hint">At least 8 characters</span>
 
     <label for="confirmPassword">Confirm password</label>
     <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required>
 
     <button type="submit">Create account</button>
   </form>
-  <p>Already have an account? <a href="/log-in">Log in</a></p>
+  <p class="auth-switch">Already have an account? <a href="/log-in">Log in</a></p>
 </main>
 <%- include('partials/foot') %>

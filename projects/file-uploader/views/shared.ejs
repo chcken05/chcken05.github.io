@@ -1,7 +1,8 @@
-<%- include('partials/head') %>
-<main class="page">
-  <p class="shared-note">Shared folder · read-only · link works until <%= formatDateTime(link.expiresAt) %></p>
+<%- include('partials/head', { layout: 'plain' }) %>
+<main class="content shared-page">
+  <p class="shared-banner">You're viewing a shared folder. You can open folders and download files until <%= formatDateTime(link.expiresAt) %>.</p>
 
+  <% if (trail.length > 1) { %>
   <nav class="breadcrumbs" aria-label="Folder path">
     <ol>
       <% trail.forEach((crumb, index) => { %>
@@ -17,32 +18,51 @@
       <% }) %>
     </ol>
   </nav>
+  <% } %>
 
   <h1><%= folder.name %></h1>
 
   <% if (folders.length === 0 && files.length === 0) { %>
-    <p class="empty">This folder is empty.</p>
-  <% } %>
-
-  <% if (folders.length > 0) { %>
-    <h2>Folders</h2>
-    <ul class="folder-list">
-      <% folders.forEach((child) => { %>
-        <li><a href="/share/<%= link.id %>/folders/<%= child.id %>" class="folder-link"><%= child.name %></a></li>
-      <% }) %>
-    </ul>
-  <% } %>
-
-  <% if (files.length > 0) { %>
-    <h2>Files</h2>
-    <ul class="file-list">
-      <% files.forEach((file) => { %>
-        <li>
-          <a href="/share/<%= link.id %>/files/<%= file.id %>/download" class="file-link"><%= file.name %></a>
-          <span class="muted"><%= formatSize(file.size) %> · <%= formatDate(file.createdAt) %></span>
-        </li>
-      <% }) %>
-    </ul>
+    <div class="empty">
+      <%- include('partials/icon-folder', { size: 48 }) %>
+      <p><strong>This folder is empty.</strong></p>
+    </div>
+  <% } else { %>
+    <table class="items">
+      <caption class="visually-hidden">Folders and files in <%= folder.name %></caption>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col" class="col-size">Size</th>
+          <th scope="col" class="col-date">Added</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% folders.forEach((child) => { %>
+          <tr>
+            <td>
+              <a href="/share/<%= link.id %>/folders/<%= child.id %>" class="item-link">
+                <%- include('partials/icon-folder', { size: 24 }) %><span><%= child.name %></span>
+              </a>
+            </td>
+            <td class="col-size muted">Folder</td>
+            <td class="col-date muted"><%= formatDate(child.createdAt) %></td>
+          </tr>
+        <% }) %>
+        <% files.forEach((file) => { %>
+          <tr>
+            <td>
+              <a href="/share/<%= link.id %>/files/<%= file.id %>/download" class="item-link">
+                <%- include('partials/icon-file', { mimeType: file.mimeType, size: 24 }) %><span><%= file.name %></span>
+                <span class="visually-hidden">(download)</span>
+              </a>
+            </td>
+            <td class="col-size muted"><%= formatSize(file.size) %></td>
+            <td class="col-date muted"><%= formatDate(file.createdAt) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
   <% } %>
 </main>
-<%- include('partials/foot') %>
+<%- include('partials/foot', { layout: 'plain' }) %>

@@ -35,10 +35,22 @@ app.use(
 );
 app.use(passport.session());
 
-// Make the logged-in user available in every view as currentUser
-app.use((req, res, next) => {
+// Make the logged-in user available in every view as currentUser,
+// and their top-level folders for the sidebar
+app.use(async (req, res, next) => {
   res.locals.currentUser = req.user;
-  next();
+  res.locals.sidebarFolders = [];
+  if (!req.user) return next();
+  try {
+    res.locals.sidebarFolders = await prisma.folder.findMany({
+      where: { ownerId: req.user.id, parentId: null },
+      orderBy: { name: 'asc' },
+      select: { id: true, name: true },
+    });
+    next();
+  } catch (err) {
+    next(err);
+  }
 });
 
 app.use('/', authRouter);

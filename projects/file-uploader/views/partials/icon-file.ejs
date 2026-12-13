@@ -1,0 +1,7 @@
+<% const kind = fileKind(mimeType); %>
+<svg class="icon icon-file icon-<%= kind.key %>" viewBox="0 0 20 24" width="<%= Math.round((locals.size || 24) * 20 / 24) %>" height="<%= locals.size || 24 %>" aria-hidden="true" focusable="false">
+  <path d="M2.5 1.5h10l5 5v15a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1v-19a1 1 0 0 1 1-1Z" class="page"/>
+  <path d="M12.5 1.5v5h5" class="fold"/>
+  <rect x="0.5" y="13" width="15" height="7" rx="1" class="band"/>
+  <text x="8" y="18.3" text-anchor="middle" class="band-label"><%= kind.label %></text>
+</svg>

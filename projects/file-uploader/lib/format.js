@@ -23,4 +23,12 @@ function formatDateTime(date) {
   return date.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
 }
 
-module.exports = { formatSize, formatDate, formatDateTime };
+// What kind of file this is, for its icon: "image/png" -> { key: 'image', label: 'IMG' }
+function fileKind(mimeType) {
+  if (mimeType.startsWith('image/')) return { key: 'image', label: 'IMG' };
+  if (mimeType === 'application/pdf') return { key: 'pdf', label: 'PDF' };
+  if (mimeType.startsWith('text/') || mimeType === 'application/json') return { key: 'text', label: 'TXT' };
+  return { key: 'other', label: 'FILE' };
+}
+
+module.exports = { formatSize, formatDate, formatDateTime, fileKind };

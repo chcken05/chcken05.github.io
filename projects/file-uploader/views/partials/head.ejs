@@ -4,17 +4,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= title %> · File Uploader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<header class="site-header">
-  <a href="/" class="logo">File Uploader</a>
-  <% if (currentUser) { %>
-    <nav class="header-user">
-      <span class="muted"><%= currentUser.username %></span>
-      <form action="/log-out" method="POST">
-        <button type="submit" class="button-secondary">Log out</button>
-      </form>
+<% if (currentUser && locals.layout !== 'plain') { %>
+<div class="shell">
+  <aside class="sidebar">
+    <a href="/" class="logo"><%- include('icon-folder', { size: 26 }) %> File Uploader</a>
+    <nav aria-label="Your folders">
+      <ul class="side-list">
+        <li>
+          <a href="/" class="side-link<%= locals.activeRootId === null ? ' active' : '' %>"<%- locals.activeRootId === null ? ' aria-current="page"' : '' %>>My files</a>
+        </li>
+        <% sidebarFolders.forEach((f) => { %>
+          <li>
+            <a href="/folders/<%= f.id %>" class="side-link side-folder<%= locals.activeRootId === f.id ? ' active' : '' %>">
+              <%- include('icon-folder', { size: 18 }) %><span><%= f.name %></span>
+            </a>
+          </li>
+        <% }) %>
+      </ul>
     </nav>
+    <p class="side-note">Each file can be up to 5 MB.</p>
+  </aside>
+  <div class="shell-main">
+    <header class="topbar">
+      <span class="topbar-user"><%= currentUser.username %></span>
+      <form action="/log-out" method="POST">
+        <button type="submit" class="button-secondary button-small">Log out</button>
+      </form>
+    </header>
+<% } else { %>
+<header class="plain-header">
+  <a href="/" class="logo"><%- include('icon-folder', { size: 26 }) %> File Uploader</a>
+  <% if (currentUser) { %>
+    <form action="/log-out" method="POST">
+      <button type="submit" class="button-secondary button-small">Log out</button>
+    </form>
   <% } %>
 </header>
+<% } %>

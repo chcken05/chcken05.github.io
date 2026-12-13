@@ -1,5 +1,6 @@
 <%- include('partials/head') %>
-<main class="page">
+<main class="content">
+  <% if (folder) { %>
   <nav class="breadcrumbs" aria-label="Folder path">
     <ol>
       <li><% if (folder) { %><a href="/">My files</a><% } else { %><span aria-current="page">My files</span><% } %></li>
@@ -9,22 +10,23 @@
       <% if (folder) { %><li><span aria-current="page"><%= folder.name %></span></li><% } %>
     </ol>
   </nav>
+  <% } %>
 
   <div class="page-head">
     <h1><%= folder ? folder.name : 'My files' %></h1>
     <% if (folder) { %>
       <div class="folder-actions">
-        <details class="rename">
-          <summary>Rename</summary>
-          <form action="/folders/<%= folder.id %>/rename" method="POST" class="inline-form">
-            <label for="rename-name" class="visually-hidden">New name</label>
+        <details class="popover">
+          <summary class="button button-secondary button-small">Rename</summary>
+          <form action="/folders/<%= folder.id %>/rename" method="POST" class="popover-form">
+            <label for="rename-name">New name</label>
             <input id="rename-name" name="name" value="<%= folder.name %>" maxlength="100" required>
-            <button type="submit">Save</button>
+            <button type="submit" class="button-small">Save</button>
           </form>
         </details>
         <form action="/folders/<%= folder.id %>/delete" method="POST"
               onsubmit="return confirm('Delete this folder and everything in it? This can\'t be undone.')">
-          <button type="submit" class="button-danger">Delete folder</button>
+          <button type="submit" class="button-danger button-small">Delete folder</button>
         </form>
       </div>
     <% } %>
@@ -32,25 +34,74 @@
 
   <%- include('partials/errors') %>
 
-  <form action="/files" method="POST" enctype="multipart/form-data" class="inline-form upload">
-    <input type="hidden" name="folderId" value="<%= folder ? folder.id : '' %>">
-    <label for="file">Upload a file <span class="hint">(up to 5 MB)</span></label>
-    <input id="file" name="file" type="file" required>
-    <button type="submit">Upload</button>
-  </form>
+  <div class="toolbar">
+    <form action="/files" method="POST" enctype="multipart/form-data" class="upload">
+      <input type="hidden" name="folderId" value="<%= folder ? folder.id : '' %>">
+      <label for="file" class="upload-label">Upload a file <span class="hint">(up to 5 MB)</span></label>
+      <div class="upload-row">
+        <input id="file" name="file" type="file" required>
+        <button type="submit">Upload</button>
+      </div>
+    </form>
 
-  <form action="/folders" method="POST" class="inline-form new-folder">
-    <input type="hidden" name="parentId" value="<%= folder ? folder.id : '' %>">
-    <label for="folder-name">New folder</label>
-    <input id="folder-name" name="name" maxlength="100" placeholder="Folder name" required>
-    <button type="submit">Create folder</button>
-  </form>
+    <form action="/folders" method="POST" class="new-folder">
+      <input type="hidden" name="parentId" value="<%= folder ? folder.id : '' %>">
+      <label for="folder-name">New folder</label>
+      <div class="upload-row">
+        <input id="folder-name" name="name" maxlength="100" placeholder="Folder name" required>
+        <button type="submit" class="button-secondary">Create</button>
+      </div>
+    </form>
+  </div>
+
+  <% if (folders.length === 0 && files.length === 0) { %>
+    <div class="empty">
+      <%- include('partials/icon-folder', { size: 48 }) %>
+      <p><strong>This folder is empty.</strong></p>
+      <p class="muted">Upload a file or create a folder to get started.</p>
+    </div>
+  <% } else { %>
+    <table class="items">
+      <caption class="visually-hidden">Folders and files in <%= folder ? folder.name : 'My files' %></caption>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col" class="col-size">Size</th>
+          <th scope="col" class="col-date">Added</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% folders.forEach((child) => { %>
+          <tr>
+            <td>
+              <a href="/folders/<%= child.id %>" class="item-link">
+                <%- include('partials/icon-folder', { size: 24 }) %><span><%= child.name %></span>
+              </a>
+            </td>
+            <td class="col-size muted">Folder</td>
+            <td class="col-date muted"><%= formatDate(child.createdAt) %></td>
+          </tr>
+        <% }) %>
+        <% files.forEach((file) => { %>
+          <tr>
+            <td>
+              <a href="/files/<%= file.id %>" class="item-link">
+                <%- include('partials/icon-file', { mimeType: file.mimeType, size: 24 }) %><span><%= file.name %></span>
+              </a>
+            </td>
+            <td class="col-size muted"><%= formatSize(file.size) %></td>
+            <td class="col-date muted"><%= formatDate(file.createdAt) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
 
   <% if (folder) { %>
     <section class="sharing" aria-labelledby="sharing-heading">
       <h2 id="sharing-heading">Share this folder</h2>
-      <p class="hint">Anyone with the link can see this folder, its folders and files, and download them. They can't change anything.</p>
-      <form action="/folders/<%= folder.id %>/share" method="POST" class="inline-form">
+      <p>Anyone with a link can see this folder and the folders inside it, and download the files. They can't change anything.</p>
+      <form action="/folders/<%= folder.id %>/share" method="POST" class="share-form">
         <label for="days">Link works for</label>
         <select id="days" name="days">
           <option value="1">1 day</option>
@@ -64,41 +115,16 @@
           <% shareLinks.forEach((link) => { %>
             <li>
               <label for="link-<%= link.id %>" class="visually-hidden">Share link</label>
-              <input id="link-<%= link.id %>" value="<%= shareBaseUrl + link.id %>" readonly onfocus="this.select()">
-              <span class="muted">Works until <%= formatDateTime(link.expiresAt) %></span>
+              <input id="link-<%= link.id %>" class="share-url" value="<%= shareBaseUrl + link.id %>" readonly onfocus="this.select()">
+              <span class="share-expiry">Works until <%= formatDateTime(link.expiresAt) %></span>
               <form action="/share-links/<%= link.id %>/delete" method="POST">
-                <button type="submit" class="button-secondary">Stop sharing</button>
+                <button type="submit" class="button-secondary button-small">Stop sharing</button>
               </form>
             </li>
           <% }) %>
         </ul>
       <% } %>
     </section>
-  <% } %>
-
-  <% if (folders.length === 0 && files.length === 0) { %>
-    <p class="empty">This folder is empty.</p>
-  <% } %>
-
-  <% if (folders.length > 0) { %>
-    <h2>Folders</h2>
-    <ul class="folder-list">
-      <% folders.forEach((child) => { %>
-        <li><a href="/folders/<%= child.id %>" class="folder-link"><%= child.name %></a></li>
-      <% }) %>
-    </ul>
-  <% } %>
-
-  <% if (files.length > 0) { %>
-    <h2>Files</h2>
-    <ul class="file-list">
-      <% files.forEach((file) => { %>
-        <li>
-          <a href="/files/<%= file.id %>" class="file-link"><%= file.name %></a>
-          <span class="muted"><%= formatSize(file.size) %> · <%= formatDate(file.createdAt) %></span>
-        </li>
-      <% }) %>
-    </ul>
   <% } %>
 </main>
 <%- include('partials/foot') %>

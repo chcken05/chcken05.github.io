@@ -1,6 +1,6 @@
 const multer = require('multer');
 const prisma = require('../db/prisma');
-const { findOwnFolder, renderFolder } = require('./folderController');
+const { findOwnFolder, getBreadcrumbs, renderFolder } = require('./folderController');
 
 const MAX_SIZE = 5 * 1024 * 1024; // 5 MB
 
@@ -55,7 +55,12 @@ async function uploadPost(req, res, next) {
 async function fileGet(req, res, next) {
   const file = await findOwnFile(req.user.id, req.params.id, { include: { folder: true } });
   if (!file) return next();
-  res.render('file', { title: file.name, file });
+  const trail = file.folder ? await getBreadcrumbs(file.folder) : [];
+  res.render('file', {
+    title: file.name,
+    file,
+    activeRootId: file.folder ? (trail[0]?.id ?? file.folder.id) : null,
+  });
 }
 
 // Sends a file's contents as a download. Also used for shared folders.

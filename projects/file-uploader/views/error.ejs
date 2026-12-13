@@ -1,7 +1,7 @@
 <%- include('partials/head') %>
-<main class="auth-page">
+<main class="<%= currentUser ? 'content' : 'auth-page' %>">
   <h1><%= title %></h1>
   <p><%= message %></p>
-  <p><a href="/">Back to my files</a></p>
+  <p><a href="/"><%= currentUser ? 'Back to My files' : 'Go to the start page' %></a></p>
 </main>
 <%- include('partials/foot') %>

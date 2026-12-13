@@ -43,6 +43,8 @@ async function renderFolder(req, res, folder, { status = 200, errors = [] } = {}
   ]);
   res.status(status).render('folder', {
     title: folder ? folder.name : 'My files',
+    // The top-level folder this one is in, to highlight it in the sidebar (null = "My files")
+    activeRootId: folder ? (breadcrumbs[0]?.id ?? folder.id) : null,
     folder,
     folders,
     files,
@@ -99,6 +101,7 @@ async function deletePost(req, res, next) {
 
 module.exports = {
   findOwnFolder,
+  getBreadcrumbs,
   renderFolder,
   rootGet,
   folderGet,
