@@ -39,7 +39,7 @@ Put image files in **`public/images/`** with these exact names. Any image that's
 | File | Where it shows | Best size |
 | --- | --- | --- |
 | `komyut-1.png`, `komyut-2.png`, `komyut-3.png` | KOMYUT phone frames | 9:19 phone screenshots, about 540 × 1140 |
-| `odin-book.png` | Odin-Book card | 16:10, about 1600 × 1000 |
+| `stapled.png` | Stapled (Odin-Book) card | 16:10, about 1600 × 1000 |
 | `blog-platform.png` | Blog Platform card | 16:10 |
 | `messaging-app.png` | Messaging App card | 16:10 |
 | `file-uploader.png` | File Uploader card | 16:10 |
