@@ -7,6 +7,7 @@ const prisma = require('./db/prisma');
 const passport = require('./config/passport');
 const authRouter = require('./routes/authRouter');
 const folderRouter = require('./routes/folderRouter');
+const fileRouter = require('./routes/fileRouter');
 
 const app = express();
 
@@ -41,6 +42,7 @@ app.use((req, res, next) => {
 
 app.use('/', authRouter);
 app.use('/', folderRouter);
+app.use('/', fileRouter);
 
 // Any page that doesn't exist
 app.use((req, res) => {

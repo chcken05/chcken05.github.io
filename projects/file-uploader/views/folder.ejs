@@ -32,6 +32,13 @@
 
   <%- include('partials/errors') %>
 
+  <form action="/files" method="POST" enctype="multipart/form-data" class="inline-form upload">
+    <input type="hidden" name="folderId" value="<%= folder ? folder.id : '' %>">
+    <label for="file">Upload a file <span class="hint">(up to 5 MB)</span></label>
+    <input id="file" name="file" type="file" required>
+    <button type="submit">Upload</button>
+  </form>
+
   <form action="/folders" method="POST" class="inline-form new-folder">
     <input type="hidden" name="parentId" value="<%= folder ? folder.id : '' %>">
     <label for="folder-name">New folder</label>

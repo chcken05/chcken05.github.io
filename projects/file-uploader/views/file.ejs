@@ -1,0 +1,26 @@
+<%- include('partials/head') %>
+<main class="page">
+  <a href="<%= file.folder ? `/folders/${file.folder.id}` : '/' %>" class="back-link">← <%= file.folder ? file.folder.name : 'My files' %></a>
+
+  <h1 class="file-name"><%= file.name %></h1>
+
+  <dl class="file-details">
+    <dt>Size</dt>
+    <dd><%= formatSize(file.size) %></dd>
+    <dt>Type</dt>
+    <dd><%= file.mimeType %></dd>
+    <dt>Uploaded</dt>
+    <dd><time datetime="<%= file.createdAt.toISOString() %>"><%= formatDateTime(file.createdAt) %></time></dd>
+    <dt>Folder</dt>
+    <dd><%= file.folder ? file.folder.name : 'My files' %></dd>
+  </dl>
+
+  <div class="file-actions">
+    <a href="/files/<%= file.id %>/download" class="button">Download</a>
+    <form action="/files/<%= file.id %>/delete" method="POST"
+          onsubmit="return confirm('Delete this file? This can\'t be undone.')">
+      <button type="submit" class="button-danger">Delete file</button>
+    </form>
+  </div>
+</main>
+<%- include('partials/foot') %>
