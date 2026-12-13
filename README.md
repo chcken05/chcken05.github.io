@@ -44,7 +44,7 @@ Put image files in **`public/images/`** with these exact names. Any image that's
 | `messaging-app.png` | Messaging App card | 16:10 |
 | `file-uploader.png` | File Uploader card | 16:10 |
 | `members-only.png` | Members Only card | 16:10 |
-| `wheres-waldo.png` | Where's Waldo card | 16:10 |
+| `lost-at-central.png` | Lost at Central (photo tagging game) card | 16:10 |
 
 To use a different file name or `.jpg`/`.webp`, change the `src`/`image` path in `content.js`.
 Once an image exists, clicking it opens a larger preview.
