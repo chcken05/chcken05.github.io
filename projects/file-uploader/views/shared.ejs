@@ -1,0 +1,48 @@
+<%- include('partials/head') %>
+<main class="page">
+  <p class="shared-note">Shared folder · read-only · link works until <%= formatDateTime(link.expiresAt) %></p>
+
+  <nav class="breadcrumbs" aria-label="Folder path">
+    <ol>
+      <% trail.forEach((crumb, index) => { %>
+        <li>
+          <% if (index === trail.length - 1) { %>
+            <span aria-current="page"><%= crumb.name %></span>
+          <% } else if (index === 0) { %>
+            <a href="/share/<%= link.id %>"><%= crumb.name %></a>
+          <% } else { %>
+            <a href="/share/<%= link.id %>/folders/<%= crumb.id %>"><%= crumb.name %></a>
+          <% } %>
+        </li>
+      <% }) %>
+    </ol>
+  </nav>
+
+  <h1><%= folder.name %></h1>
+
+  <% if (folders.length === 0 && files.length === 0) { %>
+    <p class="empty">This folder is empty.</p>
+  <% } %>
+
+  <% if (folders.length > 0) { %>
+    <h2>Folders</h2>
+    <ul class="folder-list">
+      <% folders.forEach((child) => { %>
+        <li><a href="/share/<%= link.id %>/folders/<%= child.id %>" class="folder-link"><%= child.name %></a></li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <% if (files.length > 0) { %>
+    <h2>Files</h2>
+    <ul class="file-list">
+      <% files.forEach((file) => { %>
+        <li>
+          <a href="/share/<%= link.id %>/files/<%= file.id %>/download" class="file-link"><%= file.name %></a>
+          <span class="muted"><%= formatSize(file.size) %> · <%= formatDate(file.createdAt) %></span>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</main>
+<%- include('partials/foot') %>

@@ -29,10 +29,17 @@ async function getBreadcrumbs(folder) {
 async function renderFolder(req, res, folder, { status = 200, errors = [] } = {}) {
   const userId = req.user.id;
   const folderId = folder ? folder.id : null;
-  const [folders, files, breadcrumbs] = await Promise.all([
+  const [folders, files, breadcrumbs, shareLinks] = await Promise.all([
     prisma.folder.findMany({ where: { ownerId: userId, parentId: folderId }, orderBy: { name: 'asc' } }),
     prisma.file.findMany({ where: { ownerId: userId, folderId }, orderBy: { name: 'asc' } }),
     folder ? getBreadcrumbs(folder) : [],
+    // Links that still work (only folders can be shared, not "My files")
+    folder
+      ? prisma.shareLink.findMany({
+          where: { folderId, expiresAt: { gt: new Date() } },
+          orderBy: { createdAt: 'desc' },
+        })
+      : [],
   ]);
   res.status(status).render('folder', {
     title: folder ? folder.name : 'My files',
@@ -40,6 +47,8 @@ async function renderFolder(req, res, folder, { status = 200, errors = [] } = {}
     folders,
     files,
     breadcrumbs,
+    shareLinks,
+    shareBaseUrl: `${req.protocol}://${req.get('host')}/share/`,
     errors,
   });
 }

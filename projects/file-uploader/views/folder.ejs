@@ -46,6 +46,36 @@
     <button type="submit">Create folder</button>
   </form>
 
+  <% if (folder) { %>
+    <section class="sharing" aria-labelledby="sharing-heading">
+      <h2 id="sharing-heading">Share this folder</h2>
+      <p class="hint">Anyone with the link can see this folder, its folders and files, and download them. They can't change anything.</p>
+      <form action="/folders/<%= folder.id %>/share" method="POST" class="inline-form">
+        <label for="days">Link works for</label>
+        <select id="days" name="days">
+          <option value="1">1 day</option>
+          <option value="7" selected>7 days</option>
+          <option value="30">30 days</option>
+        </select>
+        <button type="submit">Create link</button>
+      </form>
+      <% if (shareLinks.length > 0) { %>
+        <ul class="share-links">
+          <% shareLinks.forEach((link) => { %>
+            <li>
+              <label for="link-<%= link.id %>" class="visually-hidden">Share link</label>
+              <input id="link-<%= link.id %>" value="<%= shareBaseUrl + link.id %>" readonly onfocus="this.select()">
+              <span class="muted">Works until <%= formatDateTime(link.expiresAt) %></span>
+              <form action="/share-links/<%= link.id %>/delete" method="POST">
+                <button type="submit" class="button-secondary">Stop sharing</button>
+              </form>
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+    </section>
+  <% } %>
+
   <% if (folders.length === 0 && files.length === 0) { %>
     <p class="empty">This folder is empty.</p>
   <% } %>
