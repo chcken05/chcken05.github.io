@@ -6,12 +6,14 @@ const { PrismaSessionStore } = require('@quixo3/prisma-session-store');
 const prisma = require('./db/prisma');
 const passport = require('./config/passport');
 const authRouter = require('./routes/authRouter');
-const { requireLogin } = require('./middleware/auth');
+const folderRouter = require('./routes/folderRouter');
 
 const app = express();
 
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
+// formatSize, formatDate and formatDateTime can be used in every view
+Object.assign(app.locals, require('./lib/format'));
 
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, 'public')));
@@ -38,10 +40,7 @@ app.use((req, res, next) => {
 });
 
 app.use('/', authRouter);
-
-app.get('/', requireLogin, (req, res) => {
-  res.render('home', { title: 'My files' });
-});
+app.use('/', folderRouter);
 
 // Any page that doesn't exist
 app.use((req, res) => {

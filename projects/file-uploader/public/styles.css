@@ -6,3 +6,4 @@ body { font-family: system-ui, sans-serif; margin: 0; line-height: 1.5; }
 .form { display: flex; flex-direction: column; gap: 6px; }
 .muted, .hint { color: #555; }
 .errors { color: #a00; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

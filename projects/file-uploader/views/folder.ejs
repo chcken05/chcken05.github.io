@@ -1,0 +1,67 @@
+<%- include('partials/head') %>
+<main class="page">
+  <nav class="breadcrumbs" aria-label="Folder path">
+    <ol>
+      <li><% if (folder) { %><a href="/">My files</a><% } else { %><span aria-current="page">My files</span><% } %></li>
+      <% breadcrumbs.forEach((crumb) => { %>
+        <li><a href="/folders/<%= crumb.id %>"><%= crumb.name %></a></li>
+      <% }) %>
+      <% if (folder) { %><li><span aria-current="page"><%= folder.name %></span></li><% } %>
+    </ol>
+  </nav>
+
+  <div class="page-head">
+    <h1><%= folder ? folder.name : 'My files' %></h1>
+    <% if (folder) { %>
+      <div class="folder-actions">
+        <details class="rename">
+          <summary>Rename</summary>
+          <form action="/folders/<%= folder.id %>/rename" method="POST" class="inline-form">
+            <label for="rename-name" class="visually-hidden">New name</label>
+            <input id="rename-name" name="name" value="<%= folder.name %>" maxlength="100" required>
+            <button type="submit">Save</button>
+          </form>
+        </details>
+        <form action="/folders/<%= folder.id %>/delete" method="POST"
+              onsubmit="return confirm('Delete this folder and everything in it? This can\'t be undone.')">
+          <button type="submit" class="button-danger">Delete folder</button>
+        </form>
+      </div>
+    <% } %>
+  </div>
+
+  <%- include('partials/errors') %>
+
+  <form action="/folders" method="POST" class="inline-form new-folder">
+    <input type="hidden" name="parentId" value="<%= folder ? folder.id : '' %>">
+    <label for="folder-name">New folder</label>
+    <input id="folder-name" name="name" maxlength="100" placeholder="Folder name" required>
+    <button type="submit">Create folder</button>
+  </form>
+
+  <% if (folders.length === 0 && files.length === 0) { %>
+    <p class="empty">This folder is empty.</p>
+  <% } %>
+
+  <% if (folders.length > 0) { %>
+    <h2>Folders</h2>
+    <ul class="folder-list">
+      <% folders.forEach((child) => { %>
+        <li><a href="/folders/<%= child.id %>" class="folder-link"><%= child.name %></a></li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <% if (files.length > 0) { %>
+    <h2>Files</h2>
+    <ul class="file-list">
+      <% files.forEach((file) => { %>
+        <li>
+          <a href="/files/<%= file.id %>" class="file-link"><%= file.name %></a>
+          <span class="muted"><%= formatSize(file.size) %> · <%= formatDate(file.createdAt) %></span>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</main>
+<%- include('partials/foot') %>
