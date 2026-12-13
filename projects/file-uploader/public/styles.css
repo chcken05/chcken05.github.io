@@ -472,6 +472,7 @@ input[type='file']::file-selector-button {
 
 .upload-row input {
   flex: 1;
+  min-width: 0; /* inputs have a built-in minimum width; let them shrink instead of overflowing */
 }
 
 /* The list of folders and files */
