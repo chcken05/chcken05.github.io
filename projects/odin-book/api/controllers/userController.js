@@ -28,6 +28,7 @@ async function listUsers(req, res) {
   const users = await prisma.user.findMany({
     where: {
       id: { not: req.user.id },
+      isGuest: false, // the shared guest account isn't someone to follow
       ...(q && {
         OR: [
           { username: { contains: q, mode: 'insensitive' } },

@@ -132,15 +132,16 @@ async function main() {
       },
     });
 
-  const p1 = await post('leo_m', 'Caught this from the rooftop after class. Worth the five flights of stairs.', 2, sunset);
-  const p2 = await post('maya_r', 'Finally got my recursive tree component working. The trick was the base case, it is always the base case.', 5);
-  const p3 = await post('priya_dev', 'Hot take: learn SQL before an ORM. You will understand what the ORM is doing for you, and when it is doing too much.', 9);
-  const p4 = await post('jonah', 'Today I learned useEffect runs twice in development with StrictMode. I spent an hour thinking my API was broken.', 20);
-  const p5 = await post('maya_r', 'New study corner. The plant is doing better than my code.', 28, desk);
-  await post('sam_k', 'My game engine can now draw a square. A whole square.', 30);
-  await post('ana_t', 'Spent the morning picking a color palette and the afternoon checking its contrast. Accessibility is part of the design, not an extra.', 34);
-  await post('guest', 'Hello! Just trying this out.', 50);
+  // Made oldest first, so ids go up with time (the feed is ordered by id)
   const p6 = await post('priya_dev', 'Index your foreign keys. That is the post.', 60);
+  await post('guest', 'Hello! Just trying this out.', 50);
+  await post('ana_t', 'Spent the morning picking a color palette and the afternoon checking its contrast. Accessibility is part of the design, not an extra.', 34);
+  await post('sam_k', 'My game engine can now draw a square. A whole square.', 30);
+  const p5 = await post('maya_r', 'New study corner. The plant is doing better than my code.', 28, desk);
+  const p4 = await post('jonah', 'Today I learned useEffect runs twice in development with StrictMode. I spent an hour thinking my API was broken.', 20);
+  const p3 = await post('priya_dev', 'Hot take: learn SQL before an ORM. You will understand what the ORM is doing for you, and when it is doing too much.', 9);
+  const p2 = await post('maya_r', 'Finally got my recursive tree component working. The trick was the base case, it is always the base case.', 5);
+  const p1 = await post('leo_m', 'Caught this from the rooftop after class. Worth the five flights of stairs.', 2, sunset);
 
   const likes = [
     [p1, ['maya_r', 'jonah', 'priya_dev', 'ana_t', 'guest']], [p2, ['jonah', 'priya_dev', 'leo_m']],
