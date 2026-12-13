@@ -45,20 +45,28 @@ async function signUpPost(req, res) {
 }
 
 function logInGet(req, res) {
-  // Passport puts failure messages in req.session.messages (because of failureMessage: true)
-  const messages = req.session.messages || [];
-  req.session.messages = [];
-  res.render('log-in', {
-    title: 'Log in',
-    errors: messages.map((msg) => ({ msg })),
-  });
+  res.render('log-in', { title: 'Log in', errors: [] });
 }
 
-const logInPost = passport.authenticate('local', {
-  successRedirect: '/',
-  failureRedirect: '/log-in',
-  failureMessage: true,
-});
+// A wrong email or password shows the login page again with the error, right away.
+// (Redirecting and keeping the message in the session lost it: the browser followed
+// the redirect before the session had finished saving to the database.)
+function logInPost(req, res, next) {
+  passport.authenticate('local', (err, user, info) => {
+    if (err) return next(err);
+    if (!user) {
+      return res.status(401).render('log-in', {
+        title: 'Log in',
+        errors: [{ msg: info?.message || 'Incorrect email or password.' }],
+      });
+    }
+    // Passport saves the session before calling back, so this redirect is safe
+    req.logIn(user, (loginErr) => {
+      if (loginErr) return next(loginErr);
+      res.redirect('/');
+    });
+  })(req, res, next);
+}
 
 function logOut(req, res, next) {
   req.logout((err) => {
