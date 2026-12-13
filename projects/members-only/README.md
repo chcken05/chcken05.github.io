@@ -4,7 +4,7 @@ An exclusive clubhouse where people post anonymous messages. Anyone can read the
 
 Built for the [Members Only project](https://www.theodinproject.com/lessons/node-path-nodejs-members-only) in The Odin Project's Node.js course.
 
-![Members Only home page, seen by a member](../../public/images/members-only.png)
+![Members Only home page, seen by a visitor: each author is hidden behind an "Anonymous member" bar](../../public/images/members-only.png)
 
 ## Features
 
