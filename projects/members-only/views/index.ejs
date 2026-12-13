@@ -25,10 +25,10 @@
         <p class="message-text"><%= message.text %></p>
         <p class="meta">
           <% if (currentUser && currentUser.is_member) { %>
-            <%= message.first_name %> <%= message.last_name %>
-            · <%= message.created_at.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) %>
+            <span class="author"><%= message.first_name %> <%= message.last_name %></span>
+            <time datetime="<%= message.created_at.toISOString() %>"><%= message.created_at.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) %></time>
           <% } else { %>
-            Anonymous member
+            <span class="redacted">Anonymous member</span>
           <% } %>
         </p>
         <% if (currentUser && currentUser.is_admin) { %>
