@@ -1,0 +1,39 @@
+{
+  "slug": "central",
+  "title": "Central Station",
+  "imagePath": "/scenes/central.svg",
+  "width": 2200,
+  "height": 1300,
+  "characters": [
+    {
+      "key": "rina",
+      "name": "Rina",
+      "hint": "Yellow raincoat with the hood up, and a red umbrella",
+      "portrait": "/scenes/central-rina.svg",
+      "left": 0.7436,
+      "top": 0.4759,
+      "right": 0.7753,
+      "bottom": 0.578
+    },
+    {
+      "key": "tomas",
+      "name": "Tomas",
+      "hint": "Green beanie, glasses, and a big blue suitcase",
+      "portrait": "/scenes/central-tomas.svg",
+      "left": 0.2627,
+      "top": 0.7995,
+      "right": 0.3051,
+      "bottom": 0.9072
+    },
+    {
+      "key": "bea",
+      "name": "Lola Bea",
+      "hint": "White hair in a bun, a purple coat, a cane and her cat",
+      "portrait": "/scenes/central-bea.svg",
+      "left": 0.5986,
+      "top": 0.6799,
+      "right": 0.6368,
+      "bottom": 0.7805
+    }
+  ]
+}

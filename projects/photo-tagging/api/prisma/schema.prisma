@@ -26,16 +26,17 @@ model Scene {
 // (0 = left/top edge, 1 = right/bottom edge), so it works at any display size.
 // The box never leaves the server: the client only learns if a guess was right.
 model Character {
-  id          Int         @id @default(autoincrement())
-  sceneId     Int
-  scene       Scene       @relation(fields: [sceneId], references: [id], onDelete: Cascade)
-  name        String
-  hint        String // a short description shown in the list ("wears a red cap")
-  left        Float
-  top         Float
-  right       Float
-  bottom      Float
-  finds       Find[]
+  id           Int    @id @default(autoincrement())
+  sceneId      Int
+  scene        Scene  @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+  name         String
+  hint         String // a short description shown in the list ("wears a red cap")
+  portraitPath String // a picture of just this character, a file in the client
+  left         Float
+  top          Float
+  right        Float
+  bottom       Float
+  finds        Find[]
 }
 
 // One play of a scene. The server keeps the start and end time, so the time can't be faked.

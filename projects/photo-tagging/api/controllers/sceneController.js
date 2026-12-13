@@ -8,7 +8,7 @@ const publicScene = {
   imagePath: true,
   width: true,
   height: true,
-  characters: { select: { id: true, name: true, hint: true }, orderBy: { id: 'asc' } },
+  characters: { select: { id: true, name: true, hint: true, portraitPath: true }, orderBy: { id: 'asc' } },
 };
 
 // GET /scenes
