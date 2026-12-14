@@ -10,8 +10,7 @@ export const person = {
   monogram: 'MS',
   email: 'michaeladrian.severino@gmail.com',
   github: 'https://github.com/chcken05',
-  linkedin: '[LINKEDIN URL]',
-  cv: '/cv.pdf',
+  cv: { href: '/cv.pdf', fileName: 'Severino_Michael_CV.pdf' },
   location: 'Angeles City, Pampanga · Open to on-site, hybrid or remote',
 }
 
@@ -31,7 +30,7 @@ export const hero = {
   subtext:
     "Computer Science student at City College of Angeles. My team's thesis app, KOMYUT, helps students share rides to campus, and I build web apps from the screen people see to the database behind it.",
   primary: { label: 'See my work', href: '#work' },
-  secondary: { label: 'Download CV', href: '/cv.pdf' },
+  secondary: { label: 'Download CV' },
   stack: ['Full-stack', 'React', 'Node.js', 'Flutter', 'Firebase', 'PostgreSQL'],
 }
 

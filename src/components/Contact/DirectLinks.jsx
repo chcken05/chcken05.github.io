@@ -78,21 +78,9 @@ export default function DirectLinks() {
             </a>
           </li>
         )}
-        {isLive(person.linkedin) && (
+        {isLive(person.cv.href) && (
           <li>
-            <a className={styles.row} href={person.linkedin} target="_blank" rel="noopener noreferrer">
-              <Icon name="linkedin" />
-              <span>LinkedIn</span>
-              <span className={styles.arrow} aria-hidden="true">
-                ↗
-              </span>
-              <span className="visually-hidden"> (opens in a new tab)</span>
-            </a>
-          </li>
-        )}
-        {isLive(person.cv) && (
-          <li>
-            <a className={styles.row} href={person.cv} download>
+            <a className={styles.row} href={person.cv.href} download={person.cv.fileName}>
               <Icon name="download" />
               <span>Download CV</span>
               <span className={styles.arrow} aria-hidden="true">

@@ -23,8 +23,8 @@ export default function Hero() {
           <a className="btn btn-primary" href={hero.primary.href}>
             {hero.primary.label}
           </a>
-          {isLive(hero.secondary.href) && (
-            <a className="btn btn-secondary" href={hero.secondary.href} download>
+          {isLive(person.cv.href) && (
+            <a className="btn btn-secondary" href={person.cv.href} download={person.cv.fileName}>
               <Icon name="download" size={18} />
               {hero.secondary.label}
             </a>
@@ -39,17 +39,6 @@ export default function Hero() {
                 aria-label="GitHub profile (opens in a new tab)"
               >
                 <Icon name="github" />
-              </a>
-            )}
-            {isLive(person.linkedin) && (
-              <a
-                className="btn btn-secondary btn-icon"
-                href={person.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn profile (opens in a new tab)"
-              >
-                <Icon name="linkedin" />
               </a>
             )}
           </span>
