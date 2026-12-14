@@ -59,6 +59,15 @@
   }
 }
 
+/* In the 2-column layout, a card left alone on the last row is centered under the others */
+@media (min-width: 641px) and (max-width: 960px) {
+  .grid > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 24px) / 2);
+  }
+}
+
 @media (max-width: 640px) {
   .subhead {
     margin-top: 72px;
