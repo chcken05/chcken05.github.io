@@ -31,6 +31,7 @@ All words and links live in **`src/data/content.js`**. You never need to touch a
   - Each web project: `codeUrl` (GitHub repo) and `liveUrl` (live demo)
 - **Show or hide a web project:** a project only appears when it has `finished: true` and a `codeUrl`. Set `finished: false` to hide one (File Uploader, Lost at Central and Stapled are hidden for now), and flip it back to `true` to show it.
 - Filter chips work from each project's `tags`. A project shows under a chip when its tags include that exact word. A chip that would show no projects is hidden.
+- **Background** (education, experience, award) at the bottom of the Skills section: `skills.background`.
 
 ## Add screenshots
 

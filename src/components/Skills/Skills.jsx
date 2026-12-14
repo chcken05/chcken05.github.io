@@ -20,6 +20,29 @@ function Group({ group, index }) {
   )
 }
 
+function Background({ background }) {
+  const [ref, reveal] = useReveal()
+  return (
+    <div ref={ref} className={`${styles.background} ${reveal}`}>
+      <h3 id="background-heading" className={styles.title}>
+        {background.heading}
+      </h3>
+      <dl className={styles.rows} aria-labelledby="background-heading">
+        {background.rows.map((row) => (
+          <div key={row.label} className={styles.row}>
+            <dt className={styles.rowLabel}>{row.label}</dt>
+            <dd className={styles.rowBody}>
+              <span className={styles.rowTitle}>{row.title}</span>
+              {row.meta && <span className={styles.rowMeta}>{row.meta}</span>}
+              {row.text && <span className={styles.rowText}>{row.text}</span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  )
+}
+
 export default function Skills() {
   return (
     <section id="skills" className={styles.section} aria-labelledby="skills-heading">
@@ -30,6 +53,7 @@ export default function Skills() {
             <Group key={group.title} group={group} index={i} />
           ))}
         </ul>
+        <Background background={skills.background} />
       </div>
     </section>
   )

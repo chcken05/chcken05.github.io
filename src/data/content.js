@@ -167,19 +167,38 @@ export const skills = {
     {
       title: 'Front-end',
       explain: 'The part of a website people see and click.',
-      items: ['React', 'JavaScript', 'HTML', 'CSS'],
+      items: ['React', 'Vite', 'JavaScript', 'HTML', 'CSS'],
     },
     {
       title: 'Back-end & databases',
       explain: 'The systems and data behind an app.',
-      items: ['Node.js', 'Express', 'PostgreSQL', 'SQL', 'Firebase'],
+      items: ['Node.js', 'Express', 'PostgreSQL', 'SQL', 'Prisma', 'REST APIs', 'Firebase'],
     },
     {
       title: 'Tools',
       explain: 'How I build, save and ship code.',
-      items: ['Git', 'GitHub', 'VS Code', 'Claude Code'],
+      items: ['Git', 'GitHub', 'GitHub Actions', 'VS Code', 'Linux', 'Claude Code'],
     },
   ],
+  background: {
+    heading: 'Background',
+    rows: [
+      {
+        label: 'Education',
+        title: 'BS Computer Science · City College of Angeles · Class of 2027',
+      },
+      {
+        label: 'Experience',
+        title: 'Consultant Data Analyst · Frames Sports AI',
+        meta: 'Remote · 2025 – Present',
+        text: 'Reviewing match footage and keeping sports data accurate.',
+      },
+      {
+        label: 'Award',
+        title: 'Best Team Collaboration · Cloudstaff AI Hackathon 2025',
+      },
+    ],
+  },
 }
 
 export const contact = {

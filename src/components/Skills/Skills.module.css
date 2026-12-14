@@ -51,6 +51,59 @@
   line-height: 1.5;
 }
 
+.background {
+  margin-top: 64px;
+}
+
+.rows {
+  margin: 20px 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.row {
+  /* Same 3 columns as the skill groups above, so the text lines up with the second column */
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.rowLabel {
+  /* Same treatment as the section labels: mono, sentence case, --text for contrast */
+  padding-top: 3px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.rowBody {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding-left: 24px;
+  max-width: 68ch;
+}
+
+.rowTitle {
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.rowMeta {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.rowText {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
 @media (max-width: 767px) {
   .groups {
     grid-template-columns: 1fr;
@@ -68,5 +121,24 @@
 
   .explain {
     min-height: 0;
+  }
+
+  .background {
+    margin-top: 40px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 18px 0;
+  }
+
+  .rowLabel {
+    padding-top: 0;
+  }
+
+  .rowBody {
+    grid-column: auto;
+    padding-left: 0;
   }
 }

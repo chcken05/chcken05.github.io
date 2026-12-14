@@ -1,17 +1,23 @@
 # Michael Adrian Severino
 
-> Computer Science student at City College of Angeles (Angeles City, Pampanga, Philippines), available now for an OJT / internship as a full-stack developer. Open to on-site, hybrid or remote.
+> Computer Science student at City College of Angeles (Angeles City, Pampanga, Philippines), Class of 2027, available now for an OJT / internship as a full-stack developer. Open to on-site, hybrid or remote.
 
 ## Work
 
-- KOMYUT: team thesis project. A carpooling app that helps CCA students share rides to campus. Built with Flutter, Firebase, Mapbox, GCash and live GPS.
-- Full-stack web apps built through The Odin Project: Odin-Book, Blog Platform, Messaging App, File Uploader, Members Only and Where's Waldo (React, Node.js, PostgreSQL).
+- KOMYUT: team thesis project. A carpooling app that helps CCA students share rides to campus: pairs up students heading the same way, books jeepney seats with QR boarding and GCash payment, and shows live driver tracking, notifications and in-app chat. Built with Flutter, Firebase, Mapbox, GCash and live GPS.
+- Full-stack web apps built through The Odin Project: Blog Platform, Members Only and Chatterbox (React, Node.js, PostgreSQL).
+
+## Background
+
+- Education: BS Computer Science, City College of Angeles, Class of 2027
+- Experience: Consultant Data Analyst at Frames Sports AI (remote, 2025 – present), reviewing match footage and keeping sports data accurate
+- Award: Best Team Collaboration, Cloudstaff AI Hackathon 2025
 
 ## Skills
 
-- Front-end: React, JavaScript, HTML, CSS
-- Back-end and databases: Node.js, Express, PostgreSQL, SQL, Firebase
-- Tools: Git, GitHub, VS Code, Claude Code
+- Front-end: React, Vite, JavaScript, HTML, CSS
+- Back-end and databases: Node.js, Express, PostgreSQL, SQL, Prisma, REST APIs, Firebase
+- Tools: Git, GitHub, GitHub Actions, VS Code, Linux, Claude Code
 
 ## Links
 
