@@ -29,7 +29,8 @@ All words and links live in **`src/data/content.js`**. You never need to touch a
   - KOMYUT demo video: `work.featured.demoUrl`
   - KOMYUT code: `work.featured.codeUrl` (it points to your GitHub profile for now)
   - Each web project: `codeUrl` (GitHub repo) and `liveUrl` (live demo)
-- Filter chips work from each project's `tags`. A project shows under a chip when its tags include that exact word.
+- **Show or hide a web project:** a project only appears when it has `finished: true` and a `codeUrl`. Set `finished: false` to hide one (File Uploader, Lost at Central and Stapled are hidden for now), and flip it back to `true` to show it.
+- Filter chips work from each project's `tags`. A project shows under a chip when its tags include that exact word. A chip that would show no projects is hidden.
 
 ## Add screenshots
 
@@ -40,7 +41,7 @@ Put image files in **`public/images/`** with these exact names. Any image that's
 | `komyut-1.webp`, `komyut-2.webp`, `komyut-3.webp` | KOMYUT phone frames | 9:19 phone screenshots, about 540 × 1140 |
 | `stapled.png` | Stapled (Odin-Book) card | 16:10, about 1600 × 1000 |
 | `blog-platform.png` | Blog Platform card | 16:10 |
-| `messaging-app.png` | Messaging App card | 16:10 |
+| `messaging-app.png` | Chatterbox (messaging app) card | 16:10 |
 | `file-uploader.png` | File Uploader card | 16:10 |
 | `members-only.png` | Members Only card | 16:10 |
 | `lost-at-central.png` | Lost at Central (photo tagging game) card | 16:10 |

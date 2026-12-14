@@ -43,9 +43,9 @@ export const work = {
     title: 'KOMYUT',
     summary: 'A carpooling app that helps CCA students share rides to campus.',
     points: [
-      'Pairs up students heading the same way and finds the fastest pickup route',
-      'Lets students book jeepney seats and pay with GCash',
-      'Shows the driver live on the map, with notifications and in-app chat',
+      'Pairs up students heading the same way and finds the fastest pickup route.',
+      'Book jeepney seats, board with a QR code and pay with GCash.',
+      'Live driver tracking, notifications and in-app chat.',
     ],
     tags: ['Flutter', 'Firebase', 'Mapbox', 'GCash', 'Live GPS'],
     codeUrl: 'https://github.com/chcken05',
@@ -67,10 +67,14 @@ export const work = {
   },
   subheading: 'Full-stack web apps',
   caption: 'Built through The Odin Project, a free, self-paced web development course',
+  // A chip is hidden automatically when no shown project has its tag.
   filters: ['All', 'React', 'Node.js', 'PostgreSQL'],
+  // A project shows only when `finished` is true and it has a codeUrl.
+  // Flip `finished` to true to show a project again.
   projects: [
     {
       title: 'Blog Platform',
+      finished: true,
       description:
         'A public blog for readers plus a private dashboard where authors write and publish.',
       tags: ['React', 'Node.js', 'PostgreSQL'],
@@ -79,7 +83,8 @@ export const work = {
       liveUrl: '',
     },
     {
-      title: 'Messaging App',
+      title: 'Chatterbox',
+      finished: true,
       description: 'Sign up, set up a profile and send private messages in real time.',
       tags: ['React', 'Node.js', 'PostgreSQL'],
       image: '/images/messaging-app.png',
@@ -88,6 +93,7 @@ export const work = {
     },
     {
       title: 'Members Only',
+      finished: true,
       description: 'A private message board with secure sign-up and login.',
       tags: ['Node.js', 'PostgreSQL'],
       image: '/images/members-only.png',
@@ -96,6 +102,7 @@ export const work = {
     },
     {
       title: 'File Uploader',
+      finished: false,
       description: 'Google Drive-style storage: upload files, organize folders, share with a link.',
       tags: ['Node.js', 'PostgreSQL'],
       image: '/images/file-uploader.png',
@@ -104,6 +111,7 @@ export const work = {
     },
     {
       title: 'Lost at Central',
+      finished: false,
       description: 'A photo tagging game: find three lost travellers in a crowded train station, against the clock.',
       tags: ['React', 'Node.js', 'PostgreSQL'],
       image: '/images/lost-at-central.png',
@@ -112,6 +120,7 @@ export const work = {
     },
     {
       title: 'Stapled',
+      finished: false,
       description: 'A small social network: post with photos, follow friends with requests, like and comment.',
       tags: ['React', 'Node.js', 'PostgreSQL'],
       image: '/images/stapled.png',
